@@ -1,0 +1,1542 @@
+<!doctype html>
+<html lang="ur" data-theme="hacker">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c40012'/%3E%3Cpath d='M32 12c-11 0-20 7.8-20 17.4 0 5.4 2.8 10.2 7.4 13.2L17 52l6-2.8c2.4 1 5.2 1.6 8 1.6 11 0 20-7.8 20-17.4S43 12 32 12Z' fill='%23fff'/%3E%3Ccircle cx='23.2' cy='29.4' r='2.9' fill='%23c40012'/%3E%3Ccircle cx='32' cy='29.4' r='2.9' fill='%23c40012'/%3E%3Ccircle cx='40.8' cy='29.4' r='2.9' fill='%23c40012'/%3E%3C/svg%3E" />
+<title>SDK Chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Poppins:wght@500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#ff1e2d; --red-2:#c40012; --red-soft:rgba(255,30,45,.13);
+    --accent-text:#ff8b94; --accent-mid:#ff5b68; --on-accent:#fff;
+    --bubble-1:#d90416; --bubble-2:#8f000e;
+    --bg:#050506; --surface:#0e0e11; --surface-2:#17171c; --surface-3:#1f1f26;
+    --ink:#f4f4f6; --muted:#9c9ca8; --line:#26262f; --chat-bg:#08080a;
+    --green:#22c55e; --amber:#f5a623; --warn-ink:#ffe1ae; --warn-bg:rgba(245,166,35,.1); --warn-line:rgba(245,166,35,.4);
+    --page-bg:#000; --screen-bg:rgba(5,5,6,.84); --head-bg:rgba(8,8,10,.92);
+    --pattern:rgba(255,30,45,.09); --glow:rgba(255,30,45,.45); --shadow-accent:rgba(255,30,45,.35);
+    --call-bg:radial-gradient(circle at 50% 28%,rgba(255,30,45,.22),transparent 55%),linear-gradient(170deg,#160408,#050506 65%);
+    --video-bg:radial-gradient(circle at 50% 38%,rgba(255,30,45,.28),transparent 60%),linear-gradient(165deg,#1c0509,#050506 70%);
+    --vignette:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.78) 100%);
+    --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --font-head:"JetBrains Mono",ui-monospace,monospace;
+    --bubble-radius:17px; --avatar-radius:50%; --btn-radius:14px; --card-radius:20px;
+    color-scheme:dark;
+  }
+  /* 2 Saaf Safed (light) */
+  :root[data-theme="safed"]{
+    --red:#2563eb; --red-2:#1d4ed8; --red-soft:rgba(37,99,235,.1);
+    --accent-text:#1d4ed8; --accent-mid:#dc2626; --bubble-1:#3b82f6; --bubble-2:#1d4ed8;
+    --bg:#ffffff; --surface:#ffffff; --surface-2:#f1f5f9; --surface-3:#e2e8f0;
+    --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --chat-bg:#f8fafc;
+    --warn-ink:#92400e; --warn-bg:#fffbeb; --warn-line:#fcd34d;
+    --page-bg:#e8edf3; --screen-bg:rgba(255,255,255,.96); --head-bg:rgba(255,255,255,.96);
+    --pattern:rgba(37,99,235,.07); --glow:rgba(37,99,235,.18); --shadow-accent:rgba(37,99,235,.28);
+    --call-bg:linear-gradient(170deg,#1e3a8a,#0f172a 70%); --video-bg:linear-gradient(165deg,#1d4ed8,#0f172a 75%);
+    --vignette:none; --font-head:"Poppins",sans-serif; --bubble-radius:20px; --btn-radius:16px; color-scheme:light;
+  }
+  /* 3 Neela Samandar */
+  :root[data-theme="samandar"]{
+    --red:#06b6d4; --red-2:#0369a1; --red-soft:rgba(6,182,212,.14);
+    --accent-text:#67e8f9; --accent-mid:#22d3ee; --bubble-1:#0891b2; --bubble-2:#075985;
+    --bg:#04263b; --surface:#07304a; --surface-2:#0a3d5c; --surface-3:#0e4a6e;
+    --ink:#ecfeff; --muted:#a5c8d8; --line:#155e7d; --chat-bg:#03202f;
+    --warn-ink:#fde68a; --page-bg:#02141f; --screen-bg:rgba(4,38,59,.94); --head-bg:rgba(6,44,66,.96);
+    --pattern:rgba(103,232,249,.1); --glow:rgba(6,182,212,.35); --shadow-accent:rgba(6,182,212,.35);
+    --call-bg:radial-gradient(circle at 50% 25%,rgba(6,182,212,.35),transparent 55%),linear-gradient(170deg,#075985,#02141f 70%);
+    --video-bg:radial-gradient(circle at 50% 38%,rgba(6,182,212,.4),transparent 60%),linear-gradient(165deg,#0369a1,#02141f 75%);
+    --vignette:radial-gradient(ellipse at center,transparent 40%,rgba(0,10,20,.7) 100%);
+    --font-head:"Poppins",sans-serif; --bubble-radius:22px; --btn-radius:18px; color-scheme:dark;
+  }
+  /* 4 Hara Bagh */
+  :root[data-theme="bagh"]{
+    --red:#16a34a; --red-2:#15803d; --red-soft:rgba(22,163,74,.12);
+    --accent-text:#15803d; --accent-mid:#dc2626; --bubble-1:#22c55e; --bubble-2:#15803d;
+    --bg:#f4fbf0; --surface:#ffffff; --surface-2:#eaf6e3; --surface-3:#d7edcb;
+    --ink:#142b12; --muted:#5b7355; --line:#d3e8c8; --chat-bg:#eef7e6;
+    --warn-ink:#92400e; --warn-bg:#fffbeb; --warn-line:#fcd34d;
+    --page-bg:#dcefd2; --screen-bg:rgba(244,251,240,.97); --head-bg:rgba(255,255,255,.96);
+    --pattern:rgba(22,163,74,.1); --glow:rgba(22,163,74,.2); --shadow-accent:rgba(22,163,74,.3);
+    --call-bg:linear-gradient(170deg,#166534,#052e16 70%); --video-bg:linear-gradient(165deg,#15803d,#052e16 75%);
+    --vignette:none; --font-head:"Poppins",sans-serif; --bubble-radius:20px; --btn-radius:16px; color-scheme:light;
+  }
+  /* 5 Gulabi */
+  :root[data-theme="gulabi"]{
+    --red:#ec4899; --red-2:#db2777; --red-soft:rgba(236,72,153,.12);
+    --accent-text:#be185d; --accent-mid:#e11d48; --bubble-1:#f472b6; --bubble-2:#db2777;
+    --bg:#fff5f8; --surface:#ffffff; --surface-2:#ffe4ee; --surface-3:#ffc9dd;
+    --ink:#3d0a22; --muted:#9d5c78; --line:#f9cfe0; --chat-bg:#ffeef5;
+    --warn-ink:#92400e; --warn-bg:#fffbeb; --warn-line:#fcd34d;
+    --page-bg:#ffd9e8; --screen-bg:rgba(255,245,248,.97); --head-bg:rgba(255,255,255,.96);
+    --pattern:rgba(236,72,153,.1); --glow:rgba(236,72,153,.25); --shadow-accent:rgba(236,72,153,.32);
+    --call-bg:linear-gradient(170deg,#9d174d,#3d0a22 70%); --video-bg:linear-gradient(165deg,#db2777,#3d0a22 75%);
+    --vignette:none; --font-head:"Poppins",sans-serif; --font-body:"Poppins",system-ui,sans-serif;
+    --bubble-radius:24px; --btn-radius:20px; --card-radius:26px; color-scheme:light;
+  }
+  /* 6 Sunehra Royal */
+  :root[data-theme="royal"]{
+    --red:#d4af37; --red-2:#9a7b1e; --red-soft:rgba(212,175,55,.14);
+    --accent-text:#e8c96a; --accent-mid:#f0d27a; --on-accent:#1a1405;
+    --bubble-1:#c9a227; --bubble-2:#8a6d14;
+    --bg:#100d06; --surface:#1a160b; --surface-2:#241d10; --surface-3:#2f2614;
+    --ink:#f7eed2; --muted:#b8a67e; --line:#3d3218; --chat-bg:#0c0a05;
+    --warn-ink:#fde68a; --page-bg:#070503; --screen-bg:rgba(16,13,6,.96); --head-bg:rgba(22,18,9,.97);
+    --pattern:rgba(212,175,55,.09); --glow:rgba(212,175,55,.32); --shadow-accent:rgba(212,175,55,.3);
+    --call-bg:radial-gradient(circle at 50% 25%,rgba(212,175,55,.3),transparent 55%),linear-gradient(170deg,#2f2614,#070503 70%);
+    --video-bg:radial-gradient(circle at 50% 38%,rgba(212,175,55,.35),transparent 60%),linear-gradient(165deg,#3d3218,#070503 75%);
+    --vignette:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.75) 100%);
+    --font-head:"Playfair Display",Georgia,serif; --bubble-radius:8px; --btn-radius:8px; --card-radius:12px; color-scheme:dark;
+  }
+  /* 7 Jaamni Neon */
+  :root[data-theme="neon"]{
+    --red:#c026d3; --red-2:#7e22ce; --red-soft:rgba(192,38,211,.16);
+    --accent-text:#f0abfc; --accent-mid:#e879f9; --bubble-1:#a21caf; --bubble-2:#6b21a8;
+    --bg:#150826; --surface:#1f0d38; --surface-2:#2a1249; --surface-3:#37185e;
+    --ink:#faf5ff; --muted:#c4a8e8; --line:#45206e; --chat-bg:#10051f;
+    --warn-ink:#fde68a; --page-bg:#0a0318; --screen-bg:rgba(21,8,38,.95); --head-bg:rgba(28,11,50,.97);
+    --pattern:rgba(232,121,249,.1); --glow:rgba(192,38,211,.45); --shadow-accent:rgba(192,38,211,.42);
+    --call-bg:radial-gradient(circle at 50% 25%,rgba(192,38,211,.4),transparent 55%),linear-gradient(170deg,#4a1272,#0a0318 70%);
+    --video-bg:radial-gradient(circle at 50% 38%,rgba(192,38,211,.45),transparent 60%),linear-gradient(165deg,#6b21a8,#0a0318 75%);
+    --vignette:radial-gradient(ellipse at center,transparent 38%,rgba(5,0,15,.78) 100%);
+    --font-head:"Poppins",sans-serif; --bubble-radius:18px; --btn-radius:16px; color-scheme:dark;
+  }
+  /* 8 Narangi Sunset */
+  :root[data-theme="sunset"]{
+    --red:#f97316; --red-2:#c2410c; --red-soft:rgba(249,115,22,.14);
+    --accent-text:#fdba74; --accent-mid:#fb923c; --bubble-1:#ea580c; --bubble-2:#9a3412;
+    --bg:#1d0f06; --surface:#2a1709; --surface-2:#38200d; --surface-3:#472a12;
+    --ink:#fff7ed; --muted:#d8b294; --line:#57351a; --chat-bg:#170b04;
+    --warn-ink:#fde68a; --page-bg:#120802; --screen-bg:rgba(29,15,6,.96); --head-bg:rgba(36,20,8,.97);
+    --pattern:rgba(251,146,60,.1); --glow:rgba(249,115,22,.38); --shadow-accent:rgba(249,115,22,.36);
+    --call-bg:radial-gradient(circle at 50% 25%,rgba(249,115,22,.4),transparent 55%),linear-gradient(170deg,#7c2d12,#120802 72%);
+    --video-bg:radial-gradient(circle at 50% 38%,rgba(249,115,22,.45),transparent 60%),linear-gradient(165deg,#9a3412,#120802 76%);
+    --vignette:radial-gradient(ellipse at center,transparent 40%,rgba(10,4,0,.75) 100%);
+    --font-head:"Poppins",sans-serif; --bubble-radius:20px; --btn-radius:18px; color-scheme:dark;
+  }
+  /* 9 Kaala Safed Minimal */
+  :root[data-theme="minimal"]{
+    --red:#111111; --red-2:#000000; --red-soft:rgba(0,0,0,.07);
+    --accent-text:#111111; --accent-mid:#dc2626; --bubble-1:#262626; --bubble-2:#000000;
+    --bg:#fafafa; --surface:#ffffff; --surface-2:#f0f0f0; --surface-3:#e0e0e0;
+    --ink:#0a0a0a; --muted:#6b6b6b; --line:#dcdcdc; --chat-bg:#f4f4f4;
+    --warn-ink:#525252; --warn-bg:#f5f5f5; --warn-line:#d4d4d4; --amber:#404040;
+    --page-bg:#e5e5e5; --screen-bg:rgba(250,250,250,.98); --head-bg:rgba(255,255,255,.98);
+    --pattern:rgba(0,0,0,.05); --glow:rgba(0,0,0,.14); --shadow-accent:rgba(0,0,0,.22);
+    --call-bg:linear-gradient(170deg,#262626,#000 72%); --video-bg:linear-gradient(165deg,#404040,#000 76%);
+    --vignette:none; --bubble-radius:6px; --btn-radius:6px; --card-radius:8px; --avatar-radius:22%; color-scheme:light;
+  }
+  /* 10 Aasmani Sky */
+  :root[data-theme="sky"]{
+    --red:#0ea5e9; --red-2:#0284c7; --red-soft:rgba(14,165,233,.13);
+    --accent-text:#0369a1; --accent-mid:#e11d48; --bubble-1:#38bdf8; --bubble-2:#0284c7;
+    --bg:#eef8ff; --surface:#ffffff; --surface-2:#ddf1fd; --surface-3:#bfe6fb;
+    --ink:#0c2d42; --muted:#557d94; --line:#c3e3f5; --chat-bg:#e3f3fd;
+    --warn-ink:#92400e; --warn-bg:#fffbeb; --warn-line:#fcd34d;
+    --page-bg:#cdeafb; --screen-bg:rgba(238,248,255,.97); --head-bg:rgba(255,255,255,.95);
+    --pattern:rgba(14,165,233,.12); --glow:rgba(14,165,233,.25); --shadow-accent:rgba(14,165,233,.32);
+    --call-bg:linear-gradient(170deg,#0369a1,#082f49 72%); --video-bg:linear-gradient(165deg,#0284c7,#082f49 76%);
+    --vignette:none; --font-head:"Poppins",sans-serif; --bubble-radius:22px; --btn-radius:18px; --card-radius:24px; color-scheme:light;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--font-body);background:var(--page-bg);color:var(--ink);min-height:100dvh;overflow-x:hidden}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  input,textarea{font-family:inherit}
+  button,[role="button"]{min-height:36px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  #rain{position:fixed;inset:0;z-index:0;opacity:.5;pointer-events:none}
+  .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:var(--vignette)}
+
+  .stage{position:relative;z-index:2;min-height:100dvh;display:grid;grid-template-columns:minmax(320px,520px) auto;align-items:center;justify-content:center;gap:clamp(28px,5vw,72px);padding:32px clamp(20px,4vw,56px)}
+  .promo{max-width:520px}
+  .promo .mark-row{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .logo-mark{width:56px;height:56px;border-radius:16px;flex:none;background:linear-gradient(140deg,var(--red),var(--red-2));display:grid;place-items:center;box-shadow:0 0 0 1px var(--glow),0 12px 34px var(--shadow-accent)}
+  .logo-mark svg{width:32px;height:32px}
+  .promo .brand-name{font-family:var(--font-head);font-size:22px;font-weight:800;letter-spacing:1px}
+  .promo .brand-name span{color:var(--red)}
+  .promo .brand-sub{color:var(--muted);font-size:13.5px;font-weight:600}
+  .promo h1{font-family:var(--font-head);font-size:clamp(32px,4vw,48px);line-height:1.14;margin:0 0 16px;font-weight:800}
+  .promo h1 .hl{color:var(--red);text-shadow:0 0 22px var(--glow)}
+  .promo p.lead{color:var(--muted);font-size:16.5px;line-height:1.65;margin:0 0 26px}
+  .term{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px 18px;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.9;color:var(--ink);margin-bottom:24px}
+  .term .r{color:var(--red)} .term .g{color:var(--green)} .term .m{color:var(--muted)}
+  .truth-note{border:1px solid var(--warn-line);background:var(--warn-bg);border-radius:14px;padding:15px 17px;color:var(--warn-ink);font-size:14.5px;line-height:1.6}
+  .truth-note b{color:var(--warn-ink)}
+
+  .phone{width:400px;max-width:100%;height:min(860px,calc(100dvh - 48px));min-height:560px;background:var(--bg);color:var(--ink);border-radius:44px;border:10px solid #141417;box-shadow:0 0 0 1px #2c2c34,0 30px 80px rgba(0,0,0,.55),0 0 60px var(--glow);overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:104px;height:24px;border-radius:14px;background:#141417;z-index:80;pointer-events:none}
+  #rain-phone{position:absolute;inset:0;z-index:0;opacity:.6;pointer-events:none}
+  .screen{position:absolute;inset:0;display:none;flex-direction:column;background:var(--screen-bg);z-index:1}
+  .screen.active{display:flex}
+  .scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;min-height:0}
+  .scroll::-webkit-scrollbar{display:none}
+
+  /* Auth */
+  .auth{padding:60px 28px 26px;display:flex;flex-direction:column;height:100%;overflow-y:auto;scrollbar-width:none}
+  .auth>*{flex:none}
+  .auth .spacer{flex:1;min-height:18px}
+  .auth .text-input{flex:none;height:56px;min-height:56px}
+  .auth .phone-row .text-input{flex:1}
+  .auth::-webkit-scrollbar{display:none}
+  .auth .logo-mark{width:76px;height:76px;border-radius:21px;margin-bottom:20px}
+  .auth .logo-mark svg{width:44px;height:44px}
+  .auth h2{font-family:var(--font-head);font-size:27px;line-height:1.25;margin:0 0 8px;font-weight:800}
+  .auth h2 span{color:var(--red)}
+  .auth .sub{color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 26px}
+  .field-label{font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 8px;display:block;letter-spacing:.6px;text-transform:uppercase;font-family:"JetBrains Mono",monospace}
+  .phone-row{display:flex;gap:10px}
+  .cc{flex:none;display:flex;align-items:center;gap:7px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font-weight:800;font-size:15.5px;min-height:56px}
+  .text-input{flex:1;min-width:0;height:56px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:0 16px;font-size:16.5px;font-weight:600;outline:none;width:100%}
+  .text-input:focus{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+  .error{color:var(--accent-mid);font-size:13.5px;font-weight:600;margin:10px 2px 0;display:none}
+  .error.show{display:block}
+  .btn-primary{width:100%;min-height:56px;border-radius:var(--btn-radius);margin-top:22px;background:linear-gradient(140deg,var(--red),var(--red-2));color:var(--on-accent);font-size:16.5px;font-weight:800;box-shadow:0 10px 26px var(--shadow-accent);transition:transform .12s ease}
+  .btn-primary:active{transform:scale(.985)}
+  .btn-ghost{width:100%;min-height:50px;border-radius:13px;margin-top:10px;color:var(--accent-text);font-size:15px;font-weight:800;background:var(--red-soft);border:1px solid var(--shadow-accent)}
+  .auth .spacer{flex:1;min-height:18px}
+  .auth .fine{color:var(--muted);font-size:13px;line-height:1.6;text-align:center;margin:18px 6px 0}
+  .back-btn{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);margin-bottom:22px;flex:none}
+  .back-btn svg{width:20px;height:20px}
+  .shake{animation:shake .4s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+  .setup-avatar{width:104px;height:104px;aspect-ratio:1;align-self:center;flex:none;border-radius:50%;margin:4px auto 14px;position:relative;display:grid;place-items:center;color:#fff;font-family:"JetBrains Mono",monospace;font-size:38px;font-weight:800;overflow:hidden;border:2px solid var(--glow)}
+  .setup-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .setup-avatar .cam{position:absolute;right:2px;bottom:4px;width:34px;height:34px;border-radius:50%;background:var(--red);display:grid;place-items:center;border:3px solid var(--bg);color:var(--on-accent);z-index:2}
+  .setup-avatar .cam svg{width:16px;height:16px}
+  .color-row{display:flex;gap:10px;justify-content:center;margin:4px 0 20px}
+  .color-dot{width:38px;height:38px;border-radius:50%;border:2.5px solid transparent;padding:0}
+  .color-dot.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--red)}
+
+  /* Headers / lists */
+  .app-head{padding:46px 18px 10px;flex:none;background:var(--head-bg);border-bottom:1px solid var(--line)}
+  .app-head .row{display:flex;align-items:center;gap:10px}
+  .app-head .logo-mark{width:40px;height:40px;border-radius:12px;box-shadow:none}
+  .app-head .logo-mark svg{width:23px;height:23px}
+  .app-head h2{font-family:var(--font-head);font-size:20px;margin:0;font-weight:800;flex:1;letter-spacing:.4px}
+  .app-head h2 span{color:var(--red)}
+  .icon-btn{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--surface-2);border:1px solid var(--line);color:var(--ink)}
+  .icon-btn svg{width:20px;height:20px}
+  .search-wrap{margin-top:14px;position:relative}
+  .search-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+  .search-wrap input{width:100%;height:46px;border-radius:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 14px 0 42px;font-size:15px;outline:none}
+  .search-wrap input:focus{border-color:var(--red)}
+  .info-strip{margin:12px 16px 2px;border-radius:13px;padding:11px 14px;background:var(--warn-bg);border:1px solid var(--warn-line);font-size:13px;line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+  .info-strip b{color:var(--warn-ink)}
+  .info-strip button{flex:none;width:28px;height:28px;min-height:28px;display:grid;place-items:center;color:var(--muted);border-radius:8px}
+  .info-strip button svg{width:15px;height:15px}
+  .list{padding:8px 10px 18px}
+  .chat-item{width:100%;display:flex;gap:13px;align-items:center;text-align:left;padding:11px 10px;border-radius:16px;min-height:72px;color:var(--ink)}
+  .chat-item:active{background:var(--surface-2)}
+  .avatar{width:54px;height:54px;border-radius:var(--avatar-radius);flex:none;position:relative;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;font-family:var(--font-head);overflow:hidden}
+  .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .chat-meta{flex:1;min-width:0}
+  .chat-meta .name{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;gap:7px;align-items:center}
+  .group-tag{font-size:9.5px;font-weight:800;letter-spacing:.6px;background:var(--red-soft);color:var(--accent-text);border:1px solid var(--glow);padding:2.5px 7px;border-radius:999px;flex:none;font-family:"JetBrains Mono",monospace}
+  .chat-meta .last{color:var(--muted);font-size:14px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:4px}
+  .chat-side{flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .chat-side .time{font-size:12px;color:var(--muted);font-weight:600}
+  .chat-side .time.unread-time{color:var(--accent-mid);font-weight:800}
+  .badge{min-width:21px;height:21px;border-radius:999px;padding:0 6px;background:var(--red);color:var(--on-accent);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+  .empty{padding:44px 30px;text-align:center;color:var(--muted);font-size:14.5px;line-height:1.65}
+  .fab{position:absolute;right:18px;bottom:96px;z-index:20;width:58px;height:58px;border-radius:18px;color:var(--on-accent);background:linear-gradient(140deg,var(--red),var(--red-2));display:grid;place-items:center;box-shadow:0 14px 32px var(--glow)}
+  .fab svg{width:26px;height:26px}
+
+  .bottom-nav{flex:none;display:flex;background:var(--surface);border-top:1px solid var(--line);padding:8px 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:15}
+  .nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 5px;border-radius:13px;color:var(--muted);font-size:11.5px;font-weight:700;position:relative;min-height:52px}
+  .nav-btn svg{width:23px;height:23px}
+  .nav-btn.active{color:var(--accent-text)}
+  .nav-btn .dot{position:absolute;top:4px;right:calc(50% - 19px);min-width:17px;height:17px;border-radius:999px;background:var(--red);color:var(--on-accent);font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+  .tab-panel{display:none;flex:1;flex-direction:column;min-height:0}
+  .tab-panel.active{display:flex}
+
+  /* Conversation */
+  .conv-head{flex:none;display:flex;align-items:center;gap:8px;padding:44px 12px 10px;background:var(--surface);border-bottom:1px solid var(--line);z-index:5}
+  .conv-head .back{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--ink);flex:none}
+  .conv-head .back svg{width:21px;height:21px}
+  .conv-head .who{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-align:left;padding:2px;border-radius:13px;color:var(--ink)}
+  .conv-head .avatar{width:44px;height:44px;font-size:15px}
+  .conv-head .who .name{font-weight:800;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .conv-head .who .presence{font-size:12.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .messages{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:16px 14px 10px;background:radial-gradient(circle,var(--pattern) 1.2px,transparent 1.3px) 0 0/22px 22px,var(--chat-bg)}
+  .messages::-webkit-scrollbar{display:none}
+  .date-chip{width:fit-content;margin:0 auto 14px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:700;padding:6px 13px;border-radius:999px;font-family:"JetBrains Mono",monospace}
+  .enc-note{margin:0 auto 16px;max-width:310px;text-align:center;background:var(--warn-bg);border:1px solid var(--warn-line);font-size:12px;line-height:1.55;padding:9px 13px;border-radius:12px;color:var(--warn-ink)}
+  .msg-row{display:flex;margin-bottom:8px}
+  .msg-row.me{justify-content:flex-end}
+  .bubble{max-width:78%;padding:9px 12px 7px;border-radius:var(--bubble-radius);position:relative;font-size:15px;line-height:1.5;word-break:break-word;text-align:left;color:var(--ink)}
+  .msg-row.them .bubble{background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:6px}
+  .msg-row.me .bubble{background:linear-gradient(140deg,var(--bubble-1),var(--bubble-2));color:var(--on-accent);border-bottom-right-radius:6px}
+  .bubble .stamp{float:right;font-size:10.5px;margin:9px 0 0 10px;display:inline-flex;align-items:center;gap:3px;opacity:.88;font-family:"JetBrains Mono",monospace}
+  .msg-row.them .stamp{color:var(--muted);opacity:1}
+  .bubble img.photo{width:220px;max-width:100%;border-radius:12px;display:block;margin:-2px -3px 6px}
+  @keyframes blink{0%,70%,100%{opacity:.3;transform:translateY(0)}35%{opacity:1;transform:translateY(-3px)}}
+  .voice-note{display:flex;align-items:center;gap:10px;min-width:200px;padding:2px 0}
+  .voice-note .play{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.2);color:#fff}
+  .msg-row.them .voice-note .play{background:var(--red-soft);color:var(--accent-text)}
+  .voice-note .play svg{width:17px;height:17px}
+  .wave{display:flex;align-items:center;gap:2.5px;flex:1;height:30px}
+  .wave i{width:3px;border-radius:3px;background:currentColor;opacity:.45}
+  .wave.playing i{animation:wavePulse .7s ease-in-out infinite alternate}
+  @keyframes wavePulse{from{opacity:.3}to{opacity:1}}
+  .voice-note .dur{font-size:12px;font-weight:700;font-family:"JetBrains Mono",monospace}
+  .loc-card{display:flex;gap:10px;align-items:center;min-width:200px}
+  .loc-card .pin{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
+  .msg-row.them .loc-card .pin{background:var(--red-soft);color:var(--accent-text)}
+  .loc-card .pin svg{width:20px;height:20px}
+  .loc-card b{font-size:14.5px;display:block}
+  .loc-card small{opacity:.85;font-size:12px;font-family:"JetBrains Mono",monospace}
+  .emoji-bar{flex:none;display:none;gap:2px;padding:8px 12px;background:var(--surface);border-top:1px solid var(--line);flex-wrap:wrap}
+  .emoji-bar.open{display:flex}
+  .emoji-bar button{font-size:23px;width:44px;height:44px;border-radius:11px}
+  .rec-bar{flex:none;display:none;align-items:center;gap:12px;padding:12px 16px;background:var(--surface-2);border-top:1px solid var(--glow)}
+  .rec-bar.open{display:flex}
+  .rec-dot{width:13px;height:13px;border-radius:50%;background:var(--red);animation:blink 1s infinite;flex:none}
+  .rec-bar .rt{font-family:"JetBrains Mono",monospace;font-weight:800;font-size:16px;flex:1}
+  .rec-bar button{min-height:44px;padding:0 16px;border-radius:12px;font-weight:800;font-size:14px}
+  .rec-cancel{background:var(--surface-2);border:1px solid var(--line)}
+  .rec-send{background:var(--red);color:var(--on-accent)}
+  .composer{flex:none;display:flex;align-items:flex-end;gap:8px;padding:9px 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--chat-bg)}
+  .composer .box{flex:1;display:flex;align-items:center;gap:2px;background:var(--surface);border-radius:24px;padding:4px 6px 4px 8px;border:1px solid var(--line);min-width:0}
+  .composer .box:focus-within{border-color:var(--red)}
+  .composer .mini{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--muted);flex:none}
+  .composer .mini svg{width:22px;height:22px}
+  .composer textarea{flex:1;min-width:0;border:none;outline:none;resize:none;background:none;color:var(--ink);font-size:15.5px;line-height:1.4;padding:9px 2px;max-height:110px}
+  .send-btn{width:50px;height:50px;border-radius:50%;flex:none;color:var(--on-accent);display:grid;place-items:center;background:linear-gradient(140deg,var(--red),var(--red-2));box-shadow:0 8px 22px var(--glow)}
+  .send-btn svg{width:22px;height:22px}
+  .blocked-bar{flex:none;display:none;padding:14px 18px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--surface);border-top:1px solid var(--line);text-align:center;font-size:14px;color:var(--muted)}
+  .blocked-bar.open{display:block}
+  .blocked-bar button{color:var(--accent-text);font-weight:800;padding:4px 6px}
+
+  /* Status */
+  .section-title{font-size:12px;font-weight:800;letter-spacing:1.2px;color:var(--muted);padding:16px 20px 8px;text-transform:uppercase;font-family:"JetBrains Mono",monospace}
+  .status-item{width:100%;display:flex;gap:13px;align-items:center;text-align:left;padding:10px;border-radius:16px;color:var(--ink);min-height:72px}
+  .status-item:active{background:var(--surface-2)}
+  .ring{width:58px;height:58px;border-radius:50%;flex:none;padding:3px;background:conic-gradient(from 210deg,var(--red),var(--accent-mid),var(--red-2),var(--red));display:grid;place-items:center;position:relative}
+  .ring.seen{background:var(--surface-3)}
+  .ring .avatar{width:100%;height:100%;border:2.5px solid var(--bg);font-size:17px}
+  .ring .plus{position:absolute;right:-1px;bottom:-1px;width:21px;height:21px;border-radius:50%;background:var(--red);color:var(--on-accent);display:grid;place-items:center;border:2.5px solid var(--bg);z-index:2}
+  .ring .plus svg{width:12px;height:12px}
+  .status-viewer{background:#000;color:#fff;z-index:40}
+  .status-stage{flex:1;position:relative;display:flex;flex-direction:column;margin:52px 10px 14px;border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+  .status-progress{display:flex;gap:5px;padding:14px 14px 0;position:relative;z-index:3}
+  .status-progress .bar{flex:1;height:3.5px;border-radius:4px;background:rgba(255,255,255,.32);overflow:hidden}
+  .status-progress .bar i{display:block;height:100%;width:0;background:#fff;border-radius:4px}
+  .status-head{display:flex;align-items:center;gap:11px;padding:14px 16px;position:relative;z-index:3}
+  .status-head .avatar{width:44px;height:44px;font-size:15px}
+  .status-head .name{font-weight:800;font-size:15.5px}
+  .status-head .when{font-size:12.5px;color:rgba(255,255,255,.8)}
+  .status-head .close{margin-left:auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.35);color:#fff}
+  .status-head .close svg{width:20px;height:20px}
+  .status-text{flex:1;display:grid;place-items:center;text-align:center;padding:28px;font-family:var(--font-head);font-size:26px;font-weight:700;line-height:1.45;position:relative;z-index:2;word-break:break-word}
+  .tap-zone{position:absolute;top:90px;bottom:80px;width:32%;z-index:2}
+  .tap-zone.left{left:0}.tap-zone.right{right:0}
+  .status-own-actions{display:flex;gap:10px;padding:0 14px 16px;position:relative;z-index:3}
+  .status-own-actions button{flex:1;min-height:48px;border-radius:13px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.4);color:#fff;font-weight:800;font-size:14.5px}
+
+  /* Calls */
+  @keyframes pulseRing{0%{transform:scale(.82);opacity:0}35%{opacity:1}100%{transform:scale(1.25);opacity:0}}
+
+  /* Settings */
+  .profile-card{margin:14px 16px 6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--card-radius);padding:18px;display:flex;gap:15px;align-items:center;width:calc(100% - 32px);text-align:left;color:var(--ink)}
+  .profile-card .avatar{width:66px;height:66px;font-size:23px}
+  .profile-card .pname{font-family:var(--font-head);font-size:18px;font-weight:800}
+  .profile-card .pabout{color:var(--muted);font-size:13.5px;margin-top:3px;line-height:1.5}
+  .profile-card .pphone{color:var(--muted);font-size:13px;margin-top:2px;font-weight:600;font-family:"JetBrains Mono",monospace}
+  .profile-card .chev{margin-left:auto;color:var(--muted);flex:none}
+  .profile-card .chev svg{width:19px;height:19px}
+  .settings-list{margin:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--card-radius);overflow:hidden}
+  .set-item{width:100%;display:flex;gap:14px;align-items:center;text-align:left;padding:15px 16px;color:var(--ink);min-height:64px}
+  .set-item + .set-item{border-top:1px solid var(--line)}
+  .set-item .sic{width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;color:#fff;background:var(--surface-3);border:1px solid var(--line)}
+  .set-item .sic.red{background:linear-gradient(140deg,var(--red),var(--red-2));border:none}
+  .set-item .sic svg{width:20px;height:20px}
+  .set-item .st{flex:1;min-width:0}
+  .set-item .st b{font-size:15.5px;display:block}
+  .set-item .st small{color:var(--muted);font-size:13px;display:block;margin-top:2px;line-height:1.45}
+  .set-item .chev{color:var(--muted);flex:none}
+  .set-item .chev svg{width:18px;height:18px}
+  .switch{width:50px;height:30px;border-radius:999px;background:var(--surface-3);flex:none;position:relative;border:1px solid var(--line);transition:background .18s ease;min-height:30px}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:left .18s ease}
+  .switch.on{background:var(--red)}
+  .switch.on::after{left:23px}
+  .logout-btn{margin:4px 16px 8px;width:calc(100% - 32px);min-height:54px;border-radius:15px;background:var(--red-soft);border:1px solid var(--glow);color:var(--accent-text);font-size:15.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px}
+  .logout-btn svg{width:19px;height:19px}
+  .version{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 20px 22px;line-height:1.65;font-family:"JetBrains Mono",monospace}
+
+  /* Sheets / toast */
+  .sheet-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.66);z-index:60;display:none;align-items:flex-end}
+  .sheet-backdrop.open{display:flex}
+  .sheet{width:100%;max-height:86%;overflow-y:auto;scrollbar-width:none;background:var(--surface);color:var(--ink);border-top:1px solid var(--glow);border-radius:24px 24px 0 0;padding:12px 20px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));animation:sheetUp .25s ease}
+  .sheet::-webkit-scrollbar{display:none}
+  @keyframes sheetUp{from{transform:translateY(40px);opacity:.4}to{transform:translateY(0);opacity:1}}
+  .sheet .grab{width:44px;height:5px;border-radius:4px;background:var(--surface-3);margin:2px auto 16px}
+  .sheet h3{margin:0 0 6px;font-family:var(--font-head);font-size:17px}
+  .sheet .sheet-sub{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 16px}
+  .attach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .attach-opt{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink);padding:10px 2px;border-radius:15px}
+  .attach-opt .aic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:#fff}
+  .attach-opt .aic svg{width:25px;height:25px}
+  .menu-item{width:100%;display:flex;gap:13px;align-items:center;text-align:left;padding:14px 8px;border-radius:13px;color:var(--ink);font-size:15.5px;font-weight:600;min-height:56px}
+  .menu-item:active{background:var(--surface-2)}
+  .menu-item svg{width:21px;height:21px;color:var(--accent-text);flex:none}
+  .menu-item.danger{color:var(--accent-text)}
+  .contact-info{text-align:center;padding-bottom:4px}
+  .contact-info .avatar{width:88px;height:88px;font-size:31px;margin:0 auto 13px}
+  .contact-info .cname{font-family:var(--font-head);font-size:20px;font-weight:800}
+  .contact-info .cabout{color:var(--muted);font-size:14px;margin-top:5px;line-height:1.55}
+  .contact-info .cactions{display:flex;gap:12px;justify-content:center;margin-top:20px}
+  .contact-info .cactions button{flex:1;max-width:120px;min-height:56px;border-radius:14px;background:var(--red-soft);border:1px solid var(--shadow-accent);color:var(--accent-text);font-weight:800;font-size:13.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+  .contact-info .cactions svg{width:20px;height:20px}
+  .member-chips{display:flex;flex-wrap:wrap;gap:9px;margin:6px 0 4px}
+  .member-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 13px 8px 8px;border-radius:999px;background:var(--surface-2);border:1.5px solid var(--line);font-size:14px;font-weight:700;color:var(--ink);min-height:44px}
+  .member-chip .avatar{width:30px;height:30px;font-size:12px}
+  .member-chip.sel{border-color:var(--red);background:var(--red-soft)}
+  .status-colors{display:flex;gap:10px;margin:14px 0 4px}
+  .status-color{flex:1;height:52px;border-radius:13px;border:2.5px solid transparent;padding:0}
+  .status-color.sel{border-color:#fff}
+  .sheet textarea.status-input{width:100%;min-height:96px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);padding:14px;font-size:16px;resize:none;outline:none}
+  .sheet textarea.status-input:focus{border-color:var(--red)}
+  .toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,16px);z-index:90;background:var(--surface-3);border:1px solid var(--glow);color:var(--ink);font-size:13.5px;font-weight:700;line-height:1.45;padding:12px 18px;border-radius:13px;max-width:86%;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .hidden-file{display:none}
+
+  /* Style picker */
+  .style-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:4px}
+  .style-card{text-align:left;border:2px solid var(--line);border-radius:16px;padding:10px;background:var(--surface-2);color:var(--ink);position:relative}
+  .style-card.sel{border-color:var(--red);box-shadow:0 0 0 2px var(--red-soft)}
+  .style-card .preview{height:74px;border-radius:11px;overflow:hidden;padding:9px;display:flex;flex-direction:column;gap:6px;margin-bottom:9px}
+  .style-card .pv-bar{height:9px;width:46%;border-radius:5px}
+  .style-card .pv-b1{height:16px;width:62%;border-radius:9px}
+  .style-card .pv-b2{height:16px;width:52%;border-radius:9px;align-self:flex-end}
+  .style-card .sname{font-weight:800;font-size:14.5px;display:block}
+  .style-card .sdesc{color:var(--muted);font-size:12px;line-height:1.4;display:block;margin-top:2px}
+  .style-card .check{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--red);color:var(--on-accent);display:none;place-items:center;z-index:2}
+  .style-card.sel .check{display:grid}
+  .style-card .check svg{width:14px;height:14px}
+  .style-swatch{width:42px;height:42px;border-radius:12px;flex:none;border:1px solid var(--line)}
+  .login-style-row{display:flex;justify-content:flex-end;margin-bottom:8px}
+  .style-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border-radius:999px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);font-weight:800;font-size:13.5px}
+  .style-btn svg{width:18px;height:18px;color:var(--accent-text)}
+  .switch:disabled{opacity:.38;cursor:not-allowed}
+  body{transition:background .3s ease}
+  .screen,.app-head,.bottom-nav,.conv-head,.composer,.sheet{transition:background-color .3s ease,border-color .3s ease}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  }
+  @media (max-width:900px){
+    .stage{display:block;padding:0}
+    .promo{display:none}
+    .phone{width:100%;height:100dvh;min-height:0;border:none;border-radius:0;box-shadow:none}
+    .notch{display:none}
+    .auth{padding-top:38px}
+    .app-head{padding-top:18px}
+    .conv-head{padding-top:12px}
+    .status-stage{margin-top:12px}
+    #rain{opacity:.32}
+  }
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="stage">
+
+  <aside class="promo">
+    <div class="mark-row">
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.4 5.1 3.7 6.6L5 21l3-1.4c1.2.5 2.6.8 4 .8 5.5 0 10-3.9 10-8.7S17.5 3 12 3Z" fill="#fff"/><circle cx="7.6" cy="11.7" r="1.45" style="fill:var(--red-2)"/><circle cx="12" cy="11.7" r="1.45" style="fill:var(--red-2)"/><circle cx="16.4" cy="11.7" r="1.45" style="fill:var(--red-2)"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">SDK<span>_</span>CHAT</div>
+        <div class="brand-sub">Messenger app — 10 style</div>
+      </div>
+    </div>
+    <h1>10 style.<br><span class="hl">Har style alag.</span><br>SDK Chat.</h1>
+    <p class="lead">Apni profile banayein, khud contacts aur group add karein, message, voice note, photo aur status lagayein — aur Settings se 10 mukhtalif style. Coding barish sirf Hacker Red style mein hai, baqi 9 mein bilkul nahi. Koi nakli data nahi.</p>
+    <div class="term" aria-hidden="true">
+      <div><span class="m">$</span> sdk-chat --start</div>
+      <div><span class="g">[OK]</span> profile + apne contacts</div>
+      <div><span class="g">[OK]</span> chats, group, status</div>
+      <div><span class="g">[OK]</span> 10 style — barish sirf hacker mein</div>
+      <div><span class="r">[!!]</span> asal rabta server lagne ke baad</div>
+    </div>
+    <div class="truth-note"><b>Sachai:</b> is app mein koi nakli contact, chat ya jawab nahi hai — jo aap add karenge wahi dikhega. Asal messages aur calls dusre phone tak server/database lagne ke baad jayenge, ye agla qadam hai.</div>
+  </aside>
+
+  <div class="phone" id="phone">
+    <canvas id="rain-phone" aria-hidden="true"></canvas>
+    <div class="notch" aria-hidden="true"></div>
+
+    <!-- PROFILE (shuruaat) -->
+    <section class="screen active" id="screen-setup" aria-label="Profile banayein">
+      <div class="auth">
+        <div class="login-style-row">
+          <button class="style-btn" id="login-style-btn" type="button" aria-label="App ka style badlein">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="8.5" cy="9" r="1.2" fill="currentColor"/><circle cx="15.5" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15.5" r="1.2" fill="currentColor"/><path d="M12 22a2.5 2.5 0 0 1 0-5h2a5 5 0 0 0 5-5"/></svg>
+            Style: <span id="login-style-name">Hacker Red</span>
+          </button>
+        </div>
+        <div class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.4 5.1 3.7 6.6L5 21l3-1.4c1.2.5 2.6.8 4 .8 5.5 0 10-3.9 10-8.7S17.5 3 12 3Z" fill="#fff"/><circle cx="7.6" cy="11.7" r="1.45" style="fill:var(--red-2)"/><circle cx="12" cy="11.7" r="1.45" style="fill:var(--red-2)"/><circle cx="16.4" cy="11.7" r="1.45" style="fill:var(--red-2)"/></svg></div>
+        <h2>SDK <span>Chat</span> mein khush aamdeed</h2>
+        <p class="sub">Apni profile banayein. Koi nakli contact ya chat nahi milegi — jo aap khud add karenge, wahi hoga.</p>
+        <button class="setup-avatar" id="setup-avatar" type="button" aria-label="Profile tasveer chunein" style="background:linear-gradient(140deg,var(--red),var(--red-2))">
+          <span id="setup-initial"></span>
+          <span class="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z"/><circle cx="12" cy="13" r="4"/></svg></span>
+        </button>
+        <div class="color-row" id="setup-colors" aria-label="Profile ka rang chunein"></div>
+        <label class="field-label" for="name-input">Aap ka naam</label>
+        <input class="text-input" id="name-input" type="text" maxlength="30" autocomplete="name" placeholder="Apna naam likhein">
+        <label class="field-label" for="about-input" style="margin-top:16px">About</label>
+        <input class="text-input" id="about-input" type="text" maxlength="60" placeholder="Masalan: Assalam o Alaikum!">
+        <label class="field-label" for="phone-input" style="margin-top:16px">Phone number (ikhtiyari)</label>
+        <div class="phone-row">
+          <div class="cc"><span aria-hidden="true">🇵🇰</span> +92</div>
+          <input class="text-input" id="phone-input" type="tel" inputmode="numeric" autocomplete="tel" placeholder="3XX XXXXXXX" maxlength="14">
+        </div>
+        <p class="error" id="name-error">Naam likhna zaroori hai.</p>
+        <p class="error" id="phone-error">Phone number sahi likhein — kam az kam 10 hindsay, ya khaali chhor dein.</p>
+        <button class="btn-primary" id="setup-done-btn" type="button">Shuru karein</button>
+        <div class="spacer"></div>
+        <p class="fine">Abhi ye app is device par chalti hai. Asal messages aur calls dusre phone tak server lagne ke baad jayenge.</p>
+      </div>
+    </section>
+
+    <!-- MAIN -->
+    <section class="screen" id="screen-main" aria-label="SDK Chat">
+      <div class="tab-panel active" id="tab-chats">
+        <div class="app-head">
+          <div class="row">
+            <div class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.4 5.1 3.7 6.6L5 21l3-1.4c1.2.5 2.6.8 4 .8 5.5 0 10-3.9 10-8.7S17.5 3 12 3Z" fill="#fff"/><circle cx="7.6" cy="11.7" r="1.45" style="fill:var(--red-2)"/><circle cx="12" cy="11.7" r="1.45" style="fill:var(--red-2)"/><circle cx="16.4" cy="11.7" r="1.45" style="fill:var(--red-2)"/></svg>
+            </div>
+            <h2>SDK<span>_</span>CHAT</h2>
+            <button class="icon-btn" id="menu-btn" type="button" aria-label="Mazeed options">
+              <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg>
+            </button>
+          </div>
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="chat-search" placeholder="Chat talash karein" aria-label="Chat talash karein">
+          </div>
+        </div>
+        <div class="info-strip" id="truth-strip">
+          <div><b>Sachai:</b> yahan sirf aap ke add kiye hue contacts honge. Asal messages dusre phone tak server lagne ke baad jayenge.</div>
+          <button type="button" id="truth-strip-close" aria-label="Band karein">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="scroll"><div class="list" id="chat-list"></div></div>
+        <button class="fab" id="new-chat-btn" type="button" aria-label="Nayi chat shuru karein">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/><path d="M12 8v6M9 11h6"/></svg>
+        </button>
+      </div>
+
+      <div class="tab-panel" id="tab-status">
+        <div class="app-head"><div class="row"><h2>Status</h2></div></div>
+        <div class="scroll">
+          <div class="list" style="padding-bottom:0">
+            <button class="status-item" id="my-status-btn" type="button">
+              <span class="ring seen" id="my-status-ring"><span class="avatar" id="my-status-avatar">A</span>
+                <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+              </span>
+              <span class="chat-meta">
+                <span class="name">Meri status</span>
+                <span class="last" id="my-status-sub">Status lagane ke liye tap karein</span>
+              </span>
+            </button>
+          </div>
+          <div class="section-title">Status</div>
+          <div class="list" id="status-list" style="padding-top:0"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-calls">
+        <div class="app-head"><div class="row"><h2>Calls</h2></div></div>
+        <div class="scroll"><div class="list" id="call-list"></div></div>
+      </div>
+
+      <div class="tab-panel" id="tab-settings">
+        <div class="app-head"><div class="row"><h2>Settings</h2></div></div>
+        <div class="scroll">
+          <button class="profile-card" id="profile-card" type="button" aria-label="Profile tabdeel karein">
+            <span class="avatar" id="settings-avatar">A</span>
+            <span style="min-width:0">
+              <span class="pname" id="settings-name" style="display:block">Profile banayein</span>
+              <span class="pabout" id="settings-about" style="display:block">About nahi likha</span>
+              <span class="pphone" id="settings-phone" style="display:block">+92</span>
+            </span>
+            <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+          </button>
+          <div class="settings-list">
+            <button class="set-item" type="button" id="style-btn" aria-label="App ka style badlein">
+              <span class="style-swatch" id="style-swatch" style="background:linear-gradient(140deg,#ff1e2d,#050506)"></span>
+              <span class="st"><b>App ka style</b><small id="style-current">Hacker Red — 10 style mein se chunein</small></span>
+              <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+            </button>
+            <div class="set-item">
+              <span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span>
+              <span class="st"><b>Coding rain</b><small id="rain-sub">Background mein laal coding ki barish — sirf Hacker Red style mein</small></span>
+              <button class="switch on" type="button" role="switch" aria-checked="true" aria-label="Coding rain on ya off" id="sw-rain"></button>
+            </div>
+            <div class="set-item">
+              <span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>
+              <span class="st"><b>Awaz</b><small>Message bhejne aur call ki awaz</small></span>
+              <button class="switch on" type="button" role="switch" aria-checked="true" aria-label="Awaz on ya off" id="sw-sound"></button>
+            </div>
+            <button class="set-item" type="button" id="clear-chats-btn">
+              <span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></span>
+              <span class="st"><b>Sab chats saaf karein</b><small>Tamam chats ke messages hata dein</small></span>
+              <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+            </button>
+            <button class="set-item" type="button" id="about-btn">
+              <span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>
+              <span class="st"><b>SDK Chat ke baare mein</b><small>App ki maloomat aur agla qadam</small></span>
+              <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+            </button>
+          </div>
+          <button class="logout-btn" id="reset-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>
+            App reset karein
+          </button>
+          <p class="version">SDK_CHAT v0.4 // 10 style, koi nakli data nahi<br>asal rabta server lagne ke baad hoga</p>
+        </div>
+      </div>
+
+      <nav class="bottom-nav" aria-label="App ke hisay">
+        <button class="nav-btn active" type="button" data-tab="chats">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+          Chats <span class="dot" id="chats-dot" style="display:none">0</span>
+        </button>
+        <button class="nav-btn" type="button" data-tab="status">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-dasharray="4.5 3.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg>
+          Status
+        </button>
+        <button class="nav-btn" type="button" data-tab="calls">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
+          Calls
+        </button>
+        <button class="nav-btn" type="button" data-tab="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          Settings
+        </button>
+      </nav>
+    </section>
+
+    <!-- CONVERSATION -->
+    <section class="screen" id="screen-chat" aria-label="Chat">
+      <div class="conv-head">
+        <button class="back" id="chat-back" type="button" aria-label="Chats par wapas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button class="who" id="chat-who" type="button" aria-label="Contact ki maloomat">
+          <span class="avatar" id="conv-avatar">A</span>
+          <span style="min-width:0">
+            <span class="name" id="conv-name">—</span>
+            <span class="presence" id="conv-presence">—</span>
+          </span>
+        </button>
+        <button class="icon-btn" id="conv-video-btn" type="button" aria-label="Video call karein">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+        </button>
+        <button class="icon-btn" id="conv-voice-btn" type="button" aria-label="Voice call karein">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
+        </button>
+      </div>
+      <div class="messages" id="messages"></div>
+      <div class="emoji-bar" id="emoji-bar" aria-label="Emoji chunein"></div>
+      <div class="rec-bar" id="rec-bar">
+        <span class="rec-dot"></span>
+        <span class="rt" id="rec-time">0:00</span>
+        <button class="rec-cancel" id="rec-cancel" type="button">Cancel</button>
+        <button class="rec-send" id="rec-send" type="button">Bhejein</button>
+      </div>
+      <div class="blocked-bar" id="blocked-bar">
+        Aap ne is contact ko block kiya hua hai.
+        <button type="button" id="unblock-btn">Unblock karein</button>
+      </div>
+      <div class="composer" id="composer">
+        <div class="box">
+          <button class="mini" id="emoji-btn" type="button" aria-label="Emoji">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg>
+          </button>
+          <textarea id="msg-input" rows="1" placeholder="Message likhein" aria-label="Message likhein"></textarea>
+          <button class="mini" id="attach-btn" type="button" aria-label="Photo ya location bhejein">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.4 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          </button>
+        </div>
+        <button class="send-btn" id="send-btn" type="button" aria-label="Voice note record karein">
+          <svg id="send-icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+          <svg id="send-icon-send" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- STATUS VIEWER -->
+    <section class="screen status-viewer" id="screen-status" aria-label="Status dekhein">
+      <div class="status-stage" id="status-stage">
+        <div class="status-progress" id="status-progress"></div>
+        <div class="status-head">
+          <span class="avatar" id="status-avatar">A</span>
+          <span style="min-width:0">
+            <span class="name" id="status-name" style="display:block">—</span>
+            <span class="when" id="status-when" style="display:block">—</span>
+          </span>
+          <button class="close" id="status-close" type="button" aria-label="Status band karein">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="status-text" id="status-text"></div>
+        <button class="tap-zone left" id="status-prev" type="button" aria-label="Pichli status"></button>
+        <button class="tap-zone right" id="status-next" type="button" aria-label="Agli status"></button>
+        <div class="status-own-actions" id="status-own-row" style="display:none">
+          <button type="button" id="status-add-more">Aur status lagayein</button>
+          <button type="button" id="status-delete">Ye status hata dein</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sheet + toast + hidden inputs -->
+    <div class="sheet-backdrop" id="sheet-backdrop">
+      <div class="sheet" id="sheet" role="dialog" aria-modal="true">
+        <div class="grab"></div>
+        <div id="sheet-content"></div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <input class="hidden-file" type="file" id="photo-input" accept="image/*">
+    <input class="hidden-file" type="file" id="profile-photo-input" accept="image/*">
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function initials(name){var p=String(name||"?").trim().split(/\s+/);return ((p[0]||"?")[0]+(p[1]?p[1][0]:"")).toUpperCase()}
+function nowTime(){var d=new Date(),h=d.getHours(),m=d.getMinutes(),ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+(m<10?"0":"")+m+" "+ap}
+function fmtDur(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+
+/* ---------- Coding rain (sirf Hacker Red style mein) ---------- */
+var currentTheme="hacker";
+var rainOn=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var GLYPHS="01<>/\\{}[]();:=+*#@$SDKCHATsdkchat";
+function makeRain(canvas){
+  var ctx=canvas.getContext("2d"),drops=[];
+  return {
+    canvas:canvas,
+    size:function(){
+      var r=canvas.parentElement.getBoundingClientRect();
+      canvas.width=Math.max(50,Math.floor(r.width));canvas.height=Math.max(50,Math.floor(r.height));
+      var cols=Math.floor(canvas.width/18);drops=[];
+      for(var i=0;i<cols;i++)drops.push({y:Math.random()*-60,s:0.35+Math.random()*0.9});
+      ctx.fillStyle="#000";ctx.fillRect(0,0,canvas.width,canvas.height);
+    },
+    draw:function(){
+      ctx.fillStyle="rgba(0,0,0,0.14)";ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.font="15px 'JetBrains Mono',monospace";
+      for(var i=0;i<drops.length;i++){
+        var d=drops[i],ch=GLYPHS[Math.floor(Math.random()*GLYPHS.length)];
+        ctx.fillStyle=Math.random()<0.06?"#ffb3ba":"rgba(255,30,45,0.75)";
+        ctx.fillText(ch,i*18,d.y*18);
+        d.y+=d.s;
+        if(d.y*18>canvas.height&&Math.random()>0.975)d.y=Math.random()*-30;
+      }
+    }
+  };
+}
+var rains=[makeRain($("rain")),makeRain($("rain-phone"))],rainTimer=null;
+function setRain(on){
+  rainOn=on;
+  var effective=on&&currentTheme==="hacker";
+  rains.forEach(function(r){r.canvas.style.display=effective?"block":"none"});
+  if(rainTimer){clearInterval(rainTimer);rainTimer=null}
+  if(effective){
+    rains.forEach(function(r){r.size()});
+    rainTimer=setInterval(function(){rains.forEach(function(r){r.draw()})},55);
+  }
+}
+window.addEventListener("resize",function(){if(rainOn&&currentTheme==="hacker")rains.forEach(function(r){r.size()})});
+setRain(rainOn);
+
+/* ---------- Sound ---------- */
+var soundOn=true,audioCtx=null;
+function beep(freq,dur){
+  if(!soundOn)return;
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type="sine";o.frequency.value=freq||880;
+    g.gain.setValueAtTime(0.08,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+(dur||0.14));
+    o.connect(g);g.connect(audioCtx.destination);
+    o.start();o.stop(audioCtx.currentTime+(dur||0.14));
+  }catch(e){}
+}
+
+/* ---------- Toast / sheet ---------- */
+var toastTimer=null;
+function toast(msg){
+  var t=$("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600);
+}
+function openSheet(html){$("sheet-content").innerHTML=html;$("sheet-backdrop").classList.add("open")}
+function closeSheet(){$("sheet-backdrop").classList.remove("open");$("sheet-content").innerHTML=""}
+$("sheet-backdrop").addEventListener("click",function(e){if(e.target===this)closeSheet()});
+
+/* ---------- 10 styles / themes ---------- */
+var THEMES=[
+  {id:"hacker", name:"Hacker Red", desc:"Kaala + laal, coding barish sirf is mein", bg:"#050506", bar:"#26262f", b1:"#1f1f26", b2:"#c40012", sw:"linear-gradient(140deg,#ff1e2d,#050506)"},
+  {id:"safed", name:"Saaf Safed", desc:"Safed light, neela accent", bg:"#f8fafc", bar:"#e2e8f0", b1:"#e2e8f0", b2:"#2563eb", sw:"linear-gradient(140deg,#ffffff,#bfdbfe)"},
+  {id:"samandar", name:"Neela Samandar", desc:"Gehra neela, cyan chamak", bg:"#04263b", bar:"#155e7d", b1:"#0a3d5c", b2:"#0891b2", sw:"linear-gradient(140deg,#06b6d4,#04263b)"},
+  {id:"bagh", name:"Hara Bagh", desc:"Halka hara, taaza light", bg:"#eef7e6", bar:"#d3e8c8", b1:"#ffffff", b2:"#16a34a", sw:"linear-gradient(140deg,#4ade80,#14532d)"},
+  {id:"gulabi", name:"Gulabi", desc:"Naram gulabi, gol bubble", bg:"#ffeef5", bar:"#f9cfe0", b1:"#ffffff", b2:"#ec4899", sw:"linear-gradient(140deg,#f9a8d4,#db2777)"},
+  {id:"royal", name:"Sunehra Royal", desc:"Kaala + sona, royal font", bg:"#100d06", bar:"#3d3218", b1:"#241d10", b2:"#c9a227", sw:"linear-gradient(140deg,#e8c96a,#100d06)"},
+  {id:"neon", name:"Jaamni Neon", desc:"Gehra jaamni, neon chamak", bg:"#150826", bar:"#45206e", b1:"#2a1249", b2:"#a21caf", sw:"linear-gradient(140deg,#e879f9,#3b0764)"},
+  {id:"sunset", name:"Narangi Sunset", desc:"Garam narangi, shaam wali roshni", bg:"#1d0f06", bar:"#57351a", b1:"#38200d", b2:"#ea580c", sw:"linear-gradient(140deg,#fb923c,#7c2d12)"},
+  {id:"minimal", name:"Kaala Safed Minimal", desc:"Sirf kaala safed, chaukor style", bg:"#f4f4f4", bar:"#dcdcdc", b1:"#ffffff", b2:"#111111", sw:"linear-gradient(140deg,#ffffff 50%,#111111 50%)"},
+  {id:"sky", name:"Aasmani Sky", desc:"Halka aasmani, badal jaisa saaf", bg:"#e3f3fd", bar:"#c3e3f5", b1:"#ffffff", b2:"#0ea5e9", sw:"linear-gradient(140deg,#7dd3fc,#0369a1)"}
+];
+function themeById(id){for(var i=0;i<THEMES.length;i++)if(THEMES[i].id===id)return THEMES[i];return THEMES[0]}
+function applyTheme(id,announce){
+  var t=themeById(id);
+  currentTheme=t.id;
+  document.documentElement.setAttribute("data-theme",t.id);
+  var ls=$("login-style-name");if(ls)ls.textContent=t.name;
+  var sc=$("style-current");if(sc)sc.textContent=t.name+" — 10 style mein se chunein";
+  var sw=$("style-swatch");if(sw)sw.style.background=t.sw;
+  var rainSwitch=$("sw-rain");
+  if(rainSwitch){
+    var isHacker=t.id==="hacker";
+    rainSwitch.disabled=!isHacker;
+    rainSwitch.setAttribute("aria-disabled",isHacker?"false":"true");
+    $("rain-sub").textContent=isHacker
+      ?"Background mein laal coding ki barish — sirf Hacker Red style mein"
+      :"Coding barish sirf Hacker Red style mein hai, is style mein nahi";
+  }
+  setRain(rainOn);
+  if(announce)toast("Style lag gaya: "+t.name+(t.id==="hacker"?" — coding barish ke saath":""));
+}
+function openStylePicker(){
+  var html='<h3>App ka style chunein</h3><p class="sheet-sub">10 style hain, har ek ki theme bilkul alag hai. Coding barish sirf Hacker Red mein hai, baqi 9 mein nahi.</p><div class="style-grid">';
+  THEMES.forEach(function(t){
+    html+='<button class="style-card'+(t.id===currentTheme?" sel":"")+'" type="button" data-theme-pick="'+t.id+'" aria-label="Style '+esc(t.name)+'">'
+      +'<span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>'
+      +'<span class="preview" style="background:'+t.bg+'">'
+      +'<span class="pv-bar" style="background:'+t.bar+'"></span>'
+      +'<span class="pv-b1" style="background:'+t.b1+'"></span>'
+      +'<span class="pv-b2" style="background:'+t.b2+'"></span></span>'
+      +'<span class="sname">'+esc(t.name)+'</span>'
+      +'<span class="sdesc">'+esc(t.desc)+'</span></button>';
+  });
+  html+='</div>';
+  openSheet(html);
+  var cards=$("sheet-content").querySelectorAll("[data-theme-pick]");
+  for(var i=0;i<cards.length;i++)(function(el){el.addEventListener("click",function(){
+    applyTheme(el.getAttribute("data-theme-pick"),true);
+    var all=$("sheet-content").querySelectorAll("[data-theme-pick]");
+    for(var j=0;j<all.length;j++)all[j].classList.toggle("sel",all[j]===el);
+  })})(cards[i]);
+}
+$("login-style-btn").addEventListener("click",openStylePicker);
+$("style-btn").addEventListener("click",openStylePicker);
+
+/* ---------- Data: khaali shuruaat, koi nakli data nahi ---------- */
+var COLORS=[
+  "linear-gradient(140deg,#ff1e2d,#8f000e)",
+  "linear-gradient(140deg,#3a3a44,#141418)",
+  "linear-gradient(140deg,#7a0c16,#2b0508)",
+  "linear-gradient(140deg,#5b21b6,#2e1065)",
+  "linear-gradient(140deg,#0f766e,#042f2e)",
+  "linear-gradient(140deg,#b45309,#451a03)"
+];
+var me={name:"",about:"",phone:"",color:COLORS[0],photo:null};
+var contacts=[];
+function contactById(id){for(var i=0;i<contacts.length;i++)if(contacts[i].id===id)return contacts[i];return null}
+var msgSeq=0,contactSeq=0;
+function M(from,text,time,extra){var m={id:++msgSeq,from:from,kind:"text",text:text,time:time||nowTime()};if(extra)for(var k in extra)m[k]=extra[k];return m}
+var chats=[];
+function chatById(id){for(var i=0;i<chats.length;i++)if(chats[i].id===id)return chats[i];return null}
+function chatName(c){return c.type==="group"?c.name:contactById(c.contactId).name}
+function chatColor(c){return c.type==="group"?"linear-gradient(140deg,var(--red),var(--surface-3))":contactById(c.contactId).color}
+function chatPresence(c){
+  if(c.type==="group")return c.members.map(function(id){var ct=contactById(id);return ct?ct.name.split(" ")[0]:""}).join(", ");
+  var ct=contactById(c.contactId);
+  return ct.about||(ct.phone?"+92 "+ct.phone:"SDK Chat contact");
+}
+var myStatus=[];
+var currentChatId=null,currentTab="chats";
+
+var ICON={
+  ticks:'<span class="ticks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 6-8.5 8.5L5 10"/><path d="m22 6-8.5 8.5"/></svg></span>',
+  tick1:'<span class="ticks" style="color:#9c9ca8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>',
+  video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  ban:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>',
+  image:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>',
+  camera:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z"/><circle cx="12" cy="13" r="4"/></svg>',
+  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>',
+  arrowIn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7 7 17M7 9v8h8"/></svg>',
+  arrowOut:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>'
+};
+function avatarHTML(name,color,photo){
+  return '<span class="avatar" style="background:'+color+'">'+(photo?'<img src="'+photo+'" alt="">':esc(initials(name)))+'</span>';
+}
+function lastPreview(c){
+  if(!c.messages.length)return '<span class="last">Koi message nahi — pehla message likhein</span>';
+  var m=c.messages[c.messages.length-1];
+  var txt=m.kind==="photo"?"📷 Tasveer":m.kind==="voice"?"🎤 Voice note "+fmtDur(m.dur||0):m.kind==="location"?"📍 Location":m.text;
+  return '<span class="last">'+esc(txt)+'</span>';
+}
+
+/* ---------- Screens / tabs ---------- */
+function showScreen(id){
+  var s=document.querySelectorAll(".screen");
+  for(var i=0;i<s.length;i++)s[i].classList.toggle("active",s[i].id===id);
+}
+function switchTab(tab){
+  currentTab=tab;
+  var panels=document.querySelectorAll(".tab-panel");
+  for(var i=0;i<panels.length;i++)panels[i].classList.toggle("active",panels[i].id==="tab-"+tab);
+  var btns=document.querySelectorAll(".nav-btn");
+  for(var j=0;j<btns.length;j++)btns[j].classList.toggle("active",btns[j].getAttribute("data-tab")===tab);
+}
+var navBtns=document.querySelectorAll(".nav-btn");
+for(var nb=0;nb<navBtns.length;nb++)(function(b){b.addEventListener("click",function(){switchTab(b.getAttribute("data-tab"))})})(navBtns[nb]);
+
+/* ---------- Render: chats ---------- */
+function renderChats(){
+  var q=($("chat-search").value||"").trim().toLowerCase();
+  var html="",totalUnread=0;
+  chats.forEach(function(c){
+    totalUnread+=c.unread;
+    if(q&&chatName(c).toLowerCase().indexOf(q)===-1)return;
+    var last=c.messages[c.messages.length-1];
+    html+='<button class="chat-item" type="button" data-open-chat="'+c.id+'">'
+      +avatarHTML(chatName(c),chatColor(c))
+      +'<span class="chat-meta"><span class="name">'+esc(chatName(c))+(c.type==="group"?'<span class="group-tag">GROUP</span>':'')+'</span>'
+      +lastPreview(c)+'</span>'
+      +'<span class="chat-side"><span class="time'+(c.unread?' unread-time':'')+'">'+(last?esc(last.time):"")+'</span>'
+      +(c.unread?'<span class="badge">'+c.unread+'</span>':'')+'</span></button>';
+  });
+  $("chat-list").innerHTML=html||q?'<div class="empty">Is naam ki koi chat nahi mili.</div>':'<div class="empty">Abhi koi chat nahi hai.<br>Neeche button se pehla contact add karein, phir chat shuru hogi.</div>';
+  var dot=$("chats-dot");
+  dot.style.display=totalUnread?"grid":"none";dot.textContent=totalUnread;
+  var items=$("chat-list").querySelectorAll("[data-open-chat]");
+  for(var i=0;i<items.length;i++)(function(el){el.addEventListener("click",function(){openChat(el.getAttribute("data-open-chat"))})})(items[i]);
+}
+$("chat-search").addEventListener("input",renderChats);
+$("truth-strip-close").addEventListener("click",function(){$("truth-strip").style.display="none"});
+
+/* ---------- Render: status list ---------- */
+function renderStatusList(){
+  $("status-list").innerHTML=myStatus.length
+    ?'<div class="empty">Aap ki '+myStatus.length+' status lagi hui hai. Upar "Meri status" par tap karke dekhein.</div>'
+    :'<div class="empty">Abhi koi status nahi hai.<br>Upar "Meri status" par tap karke apni pehli status lagayein.</div>';
+  var ring=$("my-status-ring");
+  ring.classList.toggle("seen",myStatus.length===0);
+  $("my-status-sub").textContent=myStatus.length?("Aaj, "+myStatus[myStatus.length-1].when+" — dekhne ke liye tap karein"):"Status lagane ke liye tap karein";
+}
+
+/* ---------- Render: calls ---------- */
+function renderCalls(){
+  $("call-list").innerHTML='<div class="empty" style="text-align:left;padding:26px 22px">'
+    +'<b style="color:var(--ink);font-size:16px">Calls abhi available nahi hain</b><br><br>'
+    +'Asal voice aur video call ke liye server lagna zaroori hai, taake call dusre phone tak jaye. '
+    +'Server lagte hi yahan aap ki asal calls ki list aayegi.<br><br>'
+    +'Tab tak aap contacts add karke message, voice note, photo aur status istemal kar sakte hain.</div>';
+}
+function openCallInfo(kind){
+  openSheet('<h3>'+(kind==="video"?"Video":"Voice")+' call</h3>'
+    +'<p class="sheet-sub">Asal call abhi nahi ho sakti, kyunke server nahi laga. Nakli call screen hum nahi dikhayenge.</p>'
+    +'<p class="sheet-sub">Server lagne ke baad yehi button asal call milayega. Tab tak message ya voice note bhejein.</p>'
+    +'<button class="btn-primary" type="button" id="call-info-ok">Samajh gaya</button>');
+  $("call-info-ok").addEventListener("click",closeSheet);
+}
+
+/* ---------- Conversation ---------- */
+function waveHTML(){var h='<span class="wave">';for(var i=0;i<22;i++){var ht=6+Math.round(Math.abs(Math.sin(i*1.7))*20);h+='<i style="height:'+ht+'px;animation-delay:'+(i*0.04)+'s"></i>'}return h+'</span>'}
+function bubbleHTML(c,m){
+  var mine=m.from==="me",inner="";
+  if(m.kind==="photo")inner+='<img class="photo" src="'+m.src+'" alt="Bheji gayi tasveer">'+(m.text?esc(m.text):"");
+  else if(m.kind==="voice")inner+='<span class="voice-note"><button class="play" type="button" data-play-voice="'+m.id+'" aria-label="Voice note sunein">'+ICON.play+'</button>'+waveHTML()+'<span class="dur">'+fmtDur(m.dur||0)+'</span></span>';
+  else if(m.kind==="location")inner+='<span class="loc-card"><span class="pin">'+ICON.pin+'</span><span><b>Meri location</b><small>'+esc(m.text)+'</small></span></span>';
+  else inner+=esc(m.text);
+  inner+='<span class="stamp">'+esc(m.time)+'</span>';
+  return '<div class="msg-row '+(mine?"me":"them")+'"><button class="bubble" type="button" data-msg="'+m.id+'">'+inner+'</button></div>';
+}
+function renderMessages(scroll){
+  var c=chatById(currentChatId);if(!c)return;
+  var html='<div class="date-chip">AAJ</div><div class="enc-note">Ye messages abhi sirf is device par hain. Dusre phone tak server lagne ke baad jayenge.</div>';
+  if(!c.messages.length)html+='<div class="empty">Abhi koi message nahi.<br>Neeche pehla message likhein.</div>';
+  c.messages.forEach(function(m){html+=bubbleHTML(c,m)});
+  $("messages").innerHTML=html;
+  if(scroll!==false)$("messages").scrollTop=$("messages").scrollHeight;
+  var bubbles=$("messages").querySelectorAll("[data-msg]");
+  for(var i=0;i<bubbles.length;i++)(function(el){
+    el.addEventListener("click",function(e){
+      if(e.target.closest("[data-play-voice]"))return;
+      messageOptions(parseInt(el.getAttribute("data-msg"),10));
+    });
+  })(bubbles[i]);
+  var plays=$("messages").querySelectorAll("[data-play-voice]");
+  for(var j=0;j<plays.length;j++)(function(el){el.addEventListener("click",function(e){e.stopPropagation();playVoice(parseInt(el.getAttribute("data-play-voice"),10),el)})})(plays[j]);
+}
+function openChat(id){
+  currentChatId=id;
+  var c=chatById(id);c.unread=0;
+  $("conv-name").textContent=chatName(c);
+  var pres=$("conv-presence");pres.textContent=chatPresence(c);
+  var av=$("conv-avatar");av.style.background=chatColor(c);av.textContent=initials(chatName(c));
+  $("msg-input").value="";syncSendBtn();autoGrow();
+  $("emoji-bar").classList.remove("open");
+  syncBlockedBar();
+  renderMessages();renderChats();
+  showScreen("screen-chat");
+}
+function syncBlockedBar(){
+  var c=chatById(currentChatId);
+  var blocked=!!(c&&c.blocked);
+  $("blocked-bar").classList.toggle("open",blocked);
+  $("composer").style.display=blocked?"none":"flex";
+}
+$("chat-back").addEventListener("click",function(){stopRecording(true);showScreen("screen-main");renderChats()});
+$("unblock-btn").addEventListener("click",function(){
+  var c=chatById(currentChatId);if(c){c.blocked=false;syncBlockedBar();toast(chatName(c)+" unblock ho gaya")}
+});
+$("conv-voice-btn").addEventListener("click",function(){callFromChat("voice")});
+$("conv-video-btn").addEventListener("click",function(){callFromChat("video")});
+function callFromChat(kind){
+  var c=chatById(currentChatId);if(!c)return;
+  if(c.blocked){toast("Pehle unblock karein");return}
+  openCallInfo(kind);
+}
+$("chat-who").addEventListener("click",function(){
+  var c=chatById(currentChatId);if(!c)return;
+  if(c.type==="group"){
+    var html='<div class="contact-info"><span class="avatar" style="background:'+chatColor(c)+'">'+esc(initials(c.name))+'</span>'
+      +'<div class="cname">'+esc(c.name)+'</div><div class="cabout">'+c.members.length+' members: '
+      +c.members.map(function(id){return esc(contactById(id).name)}).join(", ")+'</div></div>'
+      +'<button class="menu-item" type="button" id="ci-clear">'+ICON.trash+'Chat saaf karein</button>';
+    openSheet(html);
+    $("ci-clear").addEventListener("click",function(){c.messages=[];closeSheet();renderMessages();renderChats();toast("Chat saaf ho gayi")});
+    return;
+  }
+  var ct=contactById(c.contactId);
+  var html2='<div class="contact-info">'+avatarHTML(ct.name,ct.color)
+    +'<div class="cname">'+esc(ct.name)+'</div><div class="cabout">'+esc(ct.about||"")+(ct.phone?'<br>+92 '+esc(ct.phone):"")+'</div>'
+    +'<div class="cactions">'
+    +'<button type="button" id="ci-voice">'+ICON.phone+'Voice call</button>'
+    +'<button type="button" id="ci-video">'+ICON.video+'Video call</button>'
+    +'</div></div>'
+    +'<button class="menu-item" type="button" id="ci-edit">'+ICON.gear+'Contact tabdeel karein</button>'
+    +'<button class="menu-item" type="button" id="ci-clear">'+ICON.trash+'Chat saaf karein</button>'
+    +'<button class="menu-item danger" type="button" id="ci-block">'+ICON.ban+(c.blocked?"Unblock karein":"Block karein")+'</button>'
+    +'<button class="menu-item danger" type="button" id="ci-delete">'+ICON.trash+'Contact hata dein</button>';
+  openSheet(html2);
+  $("ci-voice").addEventListener("click",function(){closeSheet();callFromChat("voice")});
+  $("ci-video").addEventListener("click",function(){closeSheet();callFromChat("video")});
+  $("ci-edit").addEventListener("click",function(){openContactForm(ct)});
+  $("ci-clear").addEventListener("click",function(){c.messages=[];closeSheet();renderMessages();renderChats();toast("Chat saaf ho gayi")});
+  $("ci-block").addEventListener("click",function(){
+    c.blocked=!c.blocked;closeSheet();syncBlockedBar();
+    toast(c.blocked?ct.name+" block ho gaya":ct.name+" unblock ho gaya");
+  });
+  $("ci-delete").addEventListener("click",function(){
+    contacts=contacts.filter(function(x){return x.id!==ct.id});
+    chats=chats.filter(function(x){return !(x.type==="dm"&&x.contactId===ct.id)});
+    chats.forEach(function(x){if(x.type==="group")x.members=x.members.filter(function(id){return id!==ct.id})});
+    closeSheet();renderChats();showScreen("screen-main");switchTab("chats");
+    toast(ct.name+" hata diya gaya");
+  });
+});
+
+/* Message options: copy / delete */
+function messageOptions(msgId){
+  var c=chatById(currentChatId);if(!c)return;
+  var m=null;c.messages.forEach(function(x){if(x.id===msgId)m=x});
+  if(!m)return;
+  var html='<h3>Message</h3>';
+  if(m.kind==="text")html+='<button class="menu-item" type="button" id="mo-copy">'+ICON.copy+'Copy karein</button>';
+  html+='<button class="menu-item danger" type="button" id="mo-del">'+ICON.trash+'Hata dein</button>';
+  openSheet(html);
+  var cp=$("mo-copy");
+  if(cp)cp.addEventListener("click",function(){
+    closeSheet();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(m.text).then(function(){toast("Message copy ho gaya")},function(){toast("Copy nahi ho saka")});
+    }else toast("Is browser mein copy available nahi");
+  });
+  $("mo-del").addEventListener("click",function(){
+    c.messages=c.messages.filter(function(x){return x.id!==msgId});
+    closeSheet();renderMessages(false);renderChats();toast("Message hata diya gaya");
+  });
+}
+
+/* Send: sirf apna message, koi nakli jawab nahi */
+function pushMessage(c,m){
+  c.messages.push(m);
+  if(currentChatId===c.id&&$("screen-chat").classList.contains("active"))renderMessages();
+  renderChats();
+}
+function sendMessage(m){
+  var c=chatById(currentChatId);if(!c||c.blocked)return;
+  m.from="me";m.time=nowTime();m.id=++msgSeq;
+  pushMessage(c,m);beep(1180,0.09);
+}
+function syncSendBtn(){
+  var has=$("msg-input").value.trim().length>0;
+  $("send-icon-mic").style.display=has?"none":"block";
+  $("send-icon-send").style.display=has?"block":"none";
+  $("send-btn").setAttribute("aria-label",has?"Message bhejein":"Voice note record karein");
+}
+function autoGrow(){
+  var t=$("msg-input");t.style.height="auto";t.style.height=Math.min(t.scrollHeight,110)+"px";
+}
+$("msg-input").addEventListener("input",function(){syncSendBtn();autoGrow()});
+$("msg-input").addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("send-btn").click()}
+});
+$("send-btn").addEventListener("click",function(){
+  var text=$("msg-input").value.trim();
+  if(text){
+    $("msg-input").value="";syncSendBtn();autoGrow();
+    sendMessage({kind:"text",text:text});
+  }else startRecording();
+});
+
+/* Emoji */
+var EMOJIS=["😀","😂","😍","😎","🔥","👍","🙏","❤️","🎉","😢","😮","🤔","👏","💯","🌙","☕","🏏","🇵🇰"];
+$("emoji-bar").innerHTML=EMOJIS.map(function(e){return '<button type="button" data-emoji="'+e+'" aria-label="Emoji '+e+'">'+e+'</button>'}).join("");
+var emojiBtns=$("emoji-bar").querySelectorAll("[data-emoji]");
+for(var eb=0;eb<emojiBtns.length;eb++)(function(el){el.addEventListener("click",function(){
+  var t=$("msg-input");t.value+=el.getAttribute("data-emoji");syncSendBtn();autoGrow();t.focus();
+})})(emojiBtns[eb]);
+$("emoji-btn").addEventListener("click",function(){$("emoji-bar").classList.toggle("open")});
+
+/* Attach: photo / camera / location */
+$("attach-btn").addEventListener("click",function(){
+  openSheet('<h3>Bhejein</h3><div class="attach-grid">'
+    +'<button class="attach-opt" type="button" id="at-photo"><span class="aic" style="background:linear-gradient(140deg,var(--red),var(--red-2))">'+ICON.image+'</span>Photo</button>'
+    +'<button class="attach-opt" type="button" id="at-camera"><span class="aic" style="background:linear-gradient(140deg,#3a3a44,#141418)">'+ICON.camera+'</span>Camera</button>'
+    +'<button class="attach-opt" type="button" id="at-loc"><span class="aic" style="background:linear-gradient(140deg,#0f766e,#042f2e)">'+ICON.pin+'</span>Location</button>'
+    +'</div>');
+  $("at-photo").addEventListener("click",function(){closeSheet();$("photo-input").removeAttribute("capture");$("photo-input").click()});
+  $("at-camera").addEventListener("click",function(){closeSheet();$("photo-input").setAttribute("capture","environment");$("photo-input").click()});
+  $("at-loc").addEventListener("click",function(){closeSheet();sendLocation()});
+});
+$("photo-input").addEventListener("change",function(){
+  var f=this.files&&this.files[0];this.value="";
+  if(!f)return;
+  if(f.type.indexOf("image/")!==0){toast("Sirf tasveer bheji ja sakti hai");return}
+  var reader=new FileReader();
+  reader.onload=function(){
+    var caption=$("msg-input").value.trim();
+    $("msg-input").value="";syncSendBtn();autoGrow();
+    sendMessage({kind:"photo",src:reader.result,text:caption});
+  };
+  reader.onerror=function(){toast("Tasveer parhi nahi ja saki")};
+  reader.readAsDataURL(f);
+});
+function sendLocation(){
+  if(!navigator.geolocation){toast("Is device par location available nahi");return}
+  toast("Location li ja rahi hai…");
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var txt=pos.coords.latitude.toFixed(5)+", "+pos.coords.longitude.toFixed(5);
+    sendMessage({kind:"location",text:txt});
+  },function(){toast("Location nahi mili — permission check karein")},{timeout:10000});
+}
+
+/* Voice notes: real recording */
+var recorder=null,recChunks=[],recStart=0,recTimerInt=null,recStream=null,playingAudio=null,playingBtn=null;
+function startRecording(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){
+    toast("Is browser mein voice recording available nahi");return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    recStream=stream;recChunks=[];
+    recorder=new MediaRecorder(stream);
+    recorder.ondataavailable=function(e){if(e.data&&e.data.size)recChunks.push(e.data)};
+    recorder.start();
+    recStart=Date.now();
+    $("rec-bar").classList.add("open");$("composer").style.display="none";$("emoji-bar").classList.remove("open");
+    $("rec-time").textContent="0:00";
+    recTimerInt=setInterval(function(){$("rec-time").textContent=fmtDur((Date.now()-recStart)/1000)},250);
+  }).catch(function(){toast("Mic ki permission nahi mili")});
+}
+function stopRecording(cancel,send){
+  if(recTimerInt){clearInterval(recTimerInt);recTimerInt=null}
+  $("rec-bar").classList.remove("open");
+  var c=chatById(currentChatId);
+  if(!c||!c.blocked)$("composer").style.display="flex";
+  if(!recorder)return;
+  var dur=Math.max(1,Math.round((Date.now()-recStart)/1000));
+  var rec=recorder;recorder=null;
+  rec.onstop=function(){
+    if(recStream){recStream.getTracks().forEach(function(t){t.stop()});recStream=null}
+    if(send&&recChunks.length){
+      var blob=new Blob(recChunks,{type:rec.mimeType||"audio/webm"});
+      sendMessage({kind:"voice",src:URL.createObjectURL(blob),dur:dur});
+    }
+    recChunks=[];
+  };
+  try{rec.stop()}catch(e){if(recStream){recStream.getTracks().forEach(function(t){t.stop()});recStream=null}}
+}
+$("rec-cancel").addEventListener("click",function(){stopRecording(true,false);toast("Voice note cancel ho gaya")});
+$("rec-send").addEventListener("click",function(){stopRecording(false,true)});
+function playVoice(msgId,btn){
+  var c=chatById(currentChatId);if(!c)return;
+  var m=null;c.messages.forEach(function(x){if(x.id===msgId)m=x});
+  if(!m||!m.src){toast("Is voice note ki awaz available nahi");return}
+  if(playingAudio&&playingBtn===btn){
+    playingAudio.pause();playingAudio=null;btn.innerHTML=ICON.play;
+    var w0=btn.parentElement.querySelector(".wave");if(w0)w0.classList.remove("playing");
+    playingBtn=null;return;
+  }
+  if(playingAudio){playingAudio.pause();if(playingBtn)playingBtn.innerHTML=ICON.play}
+  playingAudio=new Audio(m.src);playingBtn=btn;
+  btn.innerHTML=ICON.pause;
+  var wave=btn.parentElement.querySelector(".wave");if(wave)wave.classList.add("playing");
+  playingAudio.onended=function(){btn.innerHTML=ICON.play;if(wave)wave.classList.remove("playing");playingAudio=null;playingBtn=null};
+  playingAudio.play().catch(function(){toast("Voice note chal nahi saka");btn.innerHTML=ICON.play});
+}
+
+/* ---------- Naya contact / chat / group / menu ---------- */
+function openChatWithContact(cid){
+  var existing=null;
+  chats.forEach(function(c){if(c.type==="dm"&&c.contactId===cid)existing=c});
+  if(!existing){
+    existing={id:"c-"+cid+"-"+Date.now(),type:"dm",contactId:cid,unread:0,blocked:false,messages:[]};
+    chats.unshift(existing);
+  }
+  closeSheet();openChat(existing.id);
+}
+function openContactForm(existing){
+  var isEdit=!!existing;
+  openSheet('<h3>'+(isEdit?"Contact tabdeel karein":"Naya contact add karein")+'</h3>'
+    +'<p class="sheet-sub">Sirf wahi contact hoga jo aap khud add karenge.</p>'
+    +'<label class="field-label" for="ct-name">Naam</label>'
+    +'<input class="text-input" id="ct-name" type="text" maxlength="40" placeholder="Contact ka naam" value="'+(isEdit?esc(existing.name):"")+'">'
+    +'<label class="field-label" for="ct-phone" style="margin-top:14px">Phone number (ikhtiyari)</label>'
+    +'<input class="text-input" id="ct-phone" type="tel" inputmode="numeric" maxlength="14" placeholder="3XX XXXXXXX" value="'+(isEdit?esc(existing.phone||""):"")+'">'
+    +'<label class="field-label" for="ct-about" style="margin-top:14px">About (ikhtiyari)</label>'
+    +'<input class="text-input" id="ct-about" type="text" maxlength="60" placeholder="Masalan: dost, bhai, dukaan" value="'+(isEdit?esc(existing.about||""):"")+'">'
+    +'<p class="error" id="ct-error">Naam zaroori hai. Phone likhein to kam az kam 10 hindsay hon.</p>'
+    +'<button class="btn-primary" type="button" id="ct-save">'+(isEdit?"Save karein":"Contact add karein")+'</button>');
+  $("ct-name").focus();
+  $("ct-save").addEventListener("click",function(){
+    var name=$("ct-name").value.trim();
+    var phone=$("ct-phone").value.replace(/\D/g,"");
+    var about=$("ct-about").value.trim();
+    if(!name||(phone&&phone.length<10)){$("ct-error").classList.add("show");return}
+    if(phone){
+      var dup=null;
+      contacts.forEach(function(x){if(x.phone===phone&&(!isEdit||x.id!==existing.id))dup=x});
+      if(dup){$("ct-error").textContent="Ye number pehle se "+dup.name+" ke naam par hai.";$("ct-error").classList.add("show");return}
+    }
+    if(isEdit){
+      existing.name=name;existing.phone=phone;existing.about=about;
+      closeSheet();renderChats();
+      if(currentChatId){var c=chatById(currentChatId);if(c&&c.type==="dm"&&c.contactId===existing.id)openChat(c.id)}
+      toast("Contact save ho gaya");
+    }else{
+      var ct={id:"ct-"+(++contactSeq)+"-"+Date.now(),name:name,phone:phone,about:about,color:COLORS[contacts.length%COLORS.length]};
+      contacts.push(ct);
+      toast(name+" add ho gaya");
+      openChatWithContact(ct.id);
+    }
+  });
+}
+function openNewChat(){
+  var html='<h3>Nayi chat</h3><p class="sheet-sub">Naya contact add karein, group banayein, ya apne contact ko chunein.</p>'
+    +'<button class="menu-item" type="button" id="nc-add"><span class="avatar" style="width:44px;height:44px;background:linear-gradient(140deg,var(--red),var(--red-2))">'+ICON.users+'</span>Naya contact add karein</button>'
+    +'<button class="menu-item" type="button" id="nc-group"><span class="avatar" style="width:44px;height:44px;background:var(--surface-3)">'+ICON.users+'</span>Naya group banayein</button>';
+  if(!contacts.length)html+='<p class="sheet-sub" style="margin-top:14px">Abhi koi contact nahi hai. Pehla contact add karein.</p>';
+  contacts.forEach(function(ct){
+    html+='<button class="menu-item" type="button" data-nc="'+ct.id+'">'+avatarHTML(ct.name,ct.color)
+      +'<span>'+esc(ct.name)+'<br><small style="color:var(--muted);font-weight:500">'+esc(ct.about||(ct.phone?"+92 "+ct.phone:""))+'</small></span></button>';
+  });
+  openSheet(html);
+  $("nc-add").addEventListener("click",function(){openContactForm(null)});
+  $("nc-group").addEventListener("click",openNewGroup);
+  var items=$("sheet-content").querySelectorAll("[data-nc]");
+  for(var i=0;i<items.length;i++)(function(el){el.addEventListener("click",function(){
+    openChatWithContact(el.getAttribute("data-nc"));
+  })})(items[i]);
+}
+$("new-chat-btn").addEventListener("click",openNewChat);
+function openNewGroup(){
+  if(contacts.length<2){
+    openSheet('<h3>Naya group</h3><p class="sheet-sub">Group ke liye kam az kam 2 contacts chahiye. Abhi aap ke paas '+contacts.length+' contact hai — pehle contacts add karein.</p>'
+      +'<button class="btn-primary" type="button" id="grp-add-contact">Contact add karein</button>');
+    $("grp-add-contact").addEventListener("click",function(){openContactForm(null)});
+    return;
+  }
+  var selected={};
+  var html='<h3>Naya group</h3><p class="sheet-sub">Group ka naam likhein aur kam az kam 2 members chunein.</p>'
+    +'<input class="text-input" id="group-name" type="text" placeholder="Group ka naam" maxlength="40" style="margin-bottom:14px">'
+    +'<div class="member-chips" id="member-chips">'
+    +contacts.map(function(ct){
+      return '<button class="member-chip" type="button" data-member="'+ct.id+'">'+avatarHTML(ct.name,ct.color)+esc(ct.name)+'</button>';
+    }).join("")
+    +'</div><p class="error" id="group-error">Naam aur kam az kam 2 members zaroori hain.</p>'
+    +'<button class="btn-primary" type="button" id="group-create">Group banayein</button>';
+  openSheet(html);
+  var chips=$("member-chips").querySelectorAll("[data-member]");
+  for(var i=0;i<chips.length;i++)(function(el){el.addEventListener("click",function(){
+    var id=el.getAttribute("data-member");
+    if(selected[id]){delete selected[id];el.classList.remove("sel")}
+    else{selected[id]=true;el.classList.add("sel")}
+  })})(chips[i]);
+  $("group-create").addEventListener("click",function(){
+    var name=$("group-name").value.trim(),members=Object.keys(selected);
+    if(!name||members.length<2){$("group-error").classList.add("show");return}
+    var g={id:"g-"+Date.now(),type:"group",name:name,members:members,unread:0,blocked:false,messages:[]};
+    chats.unshift(g);closeSheet();renderChats();openChat(g.id);
+    toast("Group ban gaya: "+name);
+  });
+}
+$("menu-btn").addEventListener("click",function(){
+  openSheet('<h3>Options</h3>'
+    +'<button class="menu-item" type="button" id="mn-add">'+ICON.users+'Naya contact add karein</button>'
+    +'<button class="menu-item" type="button" id="mn-group">'+ICON.users+'Naya group banayein</button>'
+    +'<button class="menu-item" type="button" id="mn-status">'+ICON.camera+'Status lagayein</button>'
+    +'<button class="menu-item" type="button" id="mn-style">'+ICON.image+'App ka style (10 style)</button>'
+    +'<button class="menu-item" type="button" id="mn-settings">'+ICON.gear+'Settings</button>');
+  $("mn-add").addEventListener("click",function(){openContactForm(null)});
+  $("mn-style").addEventListener("click",openStylePicker);
+  $("mn-group").addEventListener("click",openNewGroup);
+  $("mn-status").addEventListener("click",function(){closeSheet();openStatusComposer()});
+  $("mn-settings").addEventListener("click",function(){closeSheet();switchTab("settings")});
+});
+
+/* ---------- Status viewer / composer ---------- */
+var statusCtx=null,statusTimer=null,statusProgressInt=null;
+var STATUS_BGS=[
+  "linear-gradient(160deg,#8f000e,#1a0508)",
+  "linear-gradient(160deg,#3a3a44,#0e0e11)",
+  "linear-gradient(160deg,#5b21b6,#160a2e)",
+  "linear-gradient(160deg,#0f766e,#03211e)",
+  "linear-gradient(160deg,#b45309,#2b1503)"
+];
+function openStatus(){
+  if(!myStatus.length)return;
+  statusCtx={pos:0,items:myStatus,ct:{name:me.name+" (aap)",color:me.color}};
+  $("status-own-row").style.display="flex";
+  showScreen("screen-status");
+  renderStatusList();
+  showStatusItem(0);
+}
+function showStatusItem(pos){
+  if(!statusCtx)return;
+  if(pos<0)pos=0;
+  if(pos>=statusCtx.items.length){closeStatus();return}
+  statusCtx.pos=pos;
+  var item=statusCtx.items[pos];
+  $("status-stage").style.background=item.bg;
+  $("status-text").textContent=item.text;
+  $("status-name").textContent=statusCtx.ct.name;
+  $("status-when").textContent=item.when;
+  var av=$("status-avatar");av.style.background=statusCtx.ct.color;
+  av.innerHTML=me.photo?'<img src="'+me.photo+'" alt="">':esc(initials(statusCtx.ct.name));
+  var bars="";
+  for(var i=0;i<statusCtx.items.length;i++)bars+='<span class="bar"><i id="sbar-'+i+'" style="width:'+(i<pos?100:0)+'%"></i></span>';
+  $("status-progress").innerHTML=bars;
+  clearTimeout(statusTimer);clearInterval(statusProgressInt);
+  var start=Date.now(),dur=4500;
+  statusProgressInt=setInterval(function(){
+    var bar=$("sbar-"+pos);if(!bar)return;
+    bar.style.width=Math.min(100,(Date.now()-start)/dur*100)+"%";
+  },50);
+  statusTimer=setTimeout(function(){showStatusItem(pos+1)},dur);
+}
+function closeStatus(){
+  clearTimeout(statusTimer);clearInterval(statusProgressInt);statusCtx=null;
+  showScreen("screen-main");switchTab("status");renderStatusList();
+}
+$("status-close").addEventListener("click",closeStatus);
+$("status-prev").addEventListener("click",function(){if(statusCtx)showStatusItem(statusCtx.pos-1)});
+$("status-next").addEventListener("click",function(){if(statusCtx)showStatusItem(statusCtx.pos+1)});
+$("status-add-more").addEventListener("click",function(){closeStatus();openStatusComposer()});
+$("status-delete").addEventListener("click",function(){
+  if(!statusCtx)return;
+  myStatus.splice(statusCtx.pos,1);
+  toast("Status hata di gayi");
+  if(myStatus.length){statusCtx.items=myStatus;showStatusItem(Math.min(statusCtx.pos,myStatus.length-1))}
+  else closeStatus();
+  renderStatusList();
+});
+$("my-status-btn").addEventListener("click",function(){
+  if(myStatus.length)openStatus();else openStatusComposer();
+});
+function openStatusComposer(){
+  var chosen=0;
+  openSheet('<h3>Status lagayein</h3><p class="sheet-sub">Kuch likhein aur background ka rang chunein.</p>'
+    +'<textarea class="status-input" id="status-text-input" maxlength="120" placeholder="Aaj kya khaas hai?"></textarea>'
+    +'<div class="status-colors" id="status-colors">'
+    +STATUS_BGS.map(function(bg,i){return '<button class="status-color'+(i===0?" sel":"")+'" type="button" data-bg="'+i+'" style="background:'+bg+'" aria-label="Rang '+(i+1)+'"></button>'}).join("")
+    +'</div><p class="error" id="status-error">Pehle kuch likhein.</p>'
+    +'<button class="btn-primary" type="button" id="status-post">Status lagayein</button>');
+  var cols=$("status-colors").querySelectorAll("[data-bg]");
+  for(var i=0;i<cols.length;i++)(function(el){el.addEventListener("click",function(){
+    chosen=parseInt(el.getAttribute("data-bg"),10);
+    for(var j=0;j<cols.length;j++)cols[j].classList.toggle("sel",cols[j]===el);
+  })})(cols[i]);
+  $("status-post").addEventListener("click",function(){
+    var text=$("status-text-input").value.trim();
+    if(!text){$("status-error").classList.add("show");return}
+    myStatus.push({text:text,bg:STATUS_BGS[chosen],when:"abhi abhi"});
+    closeSheet();renderStatusList();toast("Status lag gayi");
+    openStatus();
+  });
+}
+
+/* ---------- Settings ---------- */
+function refreshProfileUI(){
+  var av=$("settings-avatar");av.style.background=me.color;
+  av.innerHTML=me.photo?'<img src="'+me.photo+'" alt="">':esc(initials(me.name));
+  $("settings-name").textContent=me.name||"Profile banayein";
+  $("settings-about").textContent=me.about||"About nahi likha";
+  $("settings-phone").textContent=me.phone?("+92 "+me.phone):"Phone number nahi diya";
+  var ms=$("my-status-avatar");ms.style.background=me.color;
+  ms.innerHTML=me.photo?'<img src="'+me.photo+'" alt="">':esc(initials(me.name));
+}
+function bindSwitch(id,initial,onChange){
+  var el=$(id);
+  el.classList.toggle("on",initial);el.setAttribute("aria-checked",initial?"true":"false");
+  el.addEventListener("click",function(){
+    var on=!el.classList.contains("on");
+    el.classList.toggle("on",on);el.setAttribute("aria-checked",on?"true":"false");
+    onChange(on);
+  });
+}
+bindSwitch("sw-rain",rainOn,function(on){setRain(on);toast(on?"Coding rain chalu hai":"Coding rain band hai")});
+bindSwitch("sw-sound",true,function(on){soundOn=on;if(on)beep(880,0.12);toast(on?"Awaz on hai":"Awaz off hai")});
+$("clear-chats-btn").addEventListener("click",function(){
+  openSheet('<h3>Sab chats saaf karein?</h3><p class="sheet-sub">Tamam chats ke messages hat jayenge. Ye wapas nahi aayenge.</p>'
+    +'<button class="btn-primary" type="button" id="clear-yes">Haan, saaf karein</button>'
+    +'<button class="btn-ghost" type="button" id="clear-no">Nahi, rehne dein</button>');
+  $("clear-yes").addEventListener("click",function(){
+    chats.forEach(function(c){c.messages=[];c.unread=0});
+    closeSheet();renderChats();toast("Sab chats saaf ho gayin");
+  });
+  $("clear-no").addEventListener("click",closeSheet);
+});
+$("about-btn").addEventListener("click",function(){
+  openSheet('<h3>SDK Chat</h3><p class="sheet-sub">Is app mein koi nakli data nahi hai — na nakli contacts, na chats, na jawab, na status, na calls. Jo aap khud add karenge, wahi dikhega.</p>'
+    +'<p class="sheet-sub">10 style hain, har ek ki theme alag hai, aur coding barish sirf Hacker Red style mein hai.</p>'
+    +'<p class="sheet-sub">Sachai: asal messages aur calls dusre phone tak abhi nahi jate. Us ke liye server aur database lagega — ye agla qadam hai. Phir app online aur Android (APK) ki taraf jayegi.</p>'
+    +'<button class="btn-primary" type="button" id="about-ok">Samajh gaya</button>');
+  $("about-ok").addEventListener("click",closeSheet);
+});
+$("reset-btn").addEventListener("click",function(){
+  openSheet('<h3>App reset karein?</h3><p class="sheet-sub">Aap ke tamam contacts, chats, groups aur status hat jayenge aur app khaali shuru hogi. Ye wapas nahi aayenge.</p>'
+    +'<button class="btn-primary" type="button" id="reset-yes">Haan, reset karein</button>'
+    +'<button class="btn-ghost" type="button" id="reset-no">Nahi, rehne dein</button>');
+  $("reset-yes").addEventListener("click",function(){
+    contacts=[];chats=[];myStatus=[];currentChatId=null;
+    stopRecording(true,false);
+    closeSheet();refreshProfileUI();renderChats();renderStatusList();renderCalls();
+    switchTab("chats");showScreen("screen-setup");
+    toast("App reset ho gayi — khaali shuruaat");
+  });
+  $("reset-no").addEventListener("click",closeSheet);
+});
+$("profile-card").addEventListener("click",function(){
+  openSheet('<h3>Profile tabdeel karein</h3>'
+    +'<label class="field-label" for="edit-name">Naam</label>'
+    +'<input class="text-input" id="edit-name" type="text" maxlength="30" value="'+esc(me.name)+'">'
+    +'<label class="field-label" for="edit-about" style="margin-top:16px">About</label>'
+    +'<input class="text-input" id="edit-about" type="text" maxlength="60" value="'+esc(me.about)+'">'
+    +'<label class="field-label" for="edit-phone" style="margin-top:16px">Phone number (ikhtiyari)</label>'
+    +'<input class="text-input" id="edit-phone" type="tel" inputmode="numeric" maxlength="14" placeholder="3XX XXXXXXX" value="'+esc(me.phone||"")+'">'
+    +'<button class="btn-ghost" type="button" id="edit-photo">Profile tasveer badlein</button>'
+    +'<button class="btn-primary" type="button" id="edit-save">Save karein</button>');
+  $("edit-photo").addEventListener("click",function(){$("profile-photo-input").click()});
+  $("edit-save").addEventListener("click",function(){
+    var name=$("edit-name").value.trim();
+    if(!name){toast("Naam likhna zaroori hai");return}
+    var ph=$("edit-phone").value.replace(/\D/g,"");
+    if(ph&&ph.length<10){toast("Phone number sahi likhein ya khaali chhor dein");return}
+    me.name=name;me.about=$("edit-about").value.trim();me.phone=ph;
+    refreshProfileUI();closeSheet();toast("Profile save ho gayi");
+  });
+});
+$("profile-photo-input").addEventListener("change",function(){
+  var f=this.files&&this.files[0];this.value="";
+  if(!f)return;
+  if(f.type.indexOf("image/")!==0){toast("Sirf tasveer lagayi ja sakti hai");return}
+  var reader=new FileReader();
+  reader.onload=function(){
+    me.photo=reader.result;refreshProfileUI();syncSetupAvatar();
+    toast("Profile tasveer lag gayi");
+  };
+  reader.onerror=function(){toast("Tasveer parhi nahi ja saki")};
+  reader.readAsDataURL(f);
+});
+
+/* ---------- Shuruaat: profile ---------- */
+$("phone-input").addEventListener("input",function(){
+  this.value=this.value.replace(/[^\d ]/g,"");
+  $("phone-error").classList.remove("show");
+});
+/* Setup */
+function syncSetupAvatar(){
+  var av=$("setup-avatar");
+  av.style.background=me.color;
+  var img=av.querySelector("img");
+  if(me.photo){
+    if(!img){img=document.createElement("img");img.alt="";av.insertBefore(img,av.firstChild)}
+    img.src=me.photo;$("setup-initial").style.display="none";
+  }else{
+    if(img)img.remove();
+    $("setup-initial").style.display="block";
+    $("setup-initial").textContent=initials($("name-input").value||me.name);
+  }
+}
+$("setup-colors").innerHTML=COLORS.map(function(c,i){
+  return '<button class="color-dot'+(i===0?" sel":"")+'" type="button" data-color="'+i+'" style="background:'+c+'" aria-label="Rang '+(i+1)+'"></button>';
+}).join("");
+var colorDots=$("setup-colors").querySelectorAll("[data-color]");
+for(var cd=0;cd<colorDots.length;cd++)(function(el){el.addEventListener("click",function(){
+  me.color=COLORS[parseInt(el.getAttribute("data-color"),10)];
+  for(var j=0;j<colorDots.length;j++)colorDots[j].classList.toggle("sel",colorDots[j]===el);
+  syncSetupAvatar();
+})})(colorDots[cd]);
+$("setup-avatar").addEventListener("click",function(){$("profile-photo-input").click()});
+$("name-input").addEventListener("input",function(){$("name-error").classList.remove("show");syncSetupAvatar()});
+$("setup-done-btn").addEventListener("click",function(){
+  var name=$("name-input").value.trim();
+  if(!name){$("name-error").classList.add("show");$("name-input").focus();return}
+  var digits=$("phone-input").value.replace(/\D/g,"");
+  if(digits&&digits.length<10){$("phone-error").classList.add("show");$("phone-input").focus();return}
+  me.name=name;me.about=$("about-input").value.trim();me.phone=digits;
+  refreshProfileUI();renderChats();renderStatusList();renderCalls();
+  switchTab("chats");showScreen("screen-main");
+  beep(880,0.14);
+  toast("Khush aamdeed, "+name.split(" ")[0]+"! SDK Chat tayyar hai");
+});
+
+/* ---------- Init ---------- */
+applyTheme(currentTheme,false);
+refreshProfileUI();
+renderChats();
+renderStatusList();
+renderCalls();
+syncSendBtn();
+})();
+</script>
+</body>
+</html>
